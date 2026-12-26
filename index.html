@@ -98,8 +98,10 @@
                     </div>
                 </div>
             </div>
-            <div id="studentStatsSummary" class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center gap-3 self-start sm:self-center">
-                <div>Lượt làm: <span id="statTotalAttempts" class="font-extrabold text-indigo-700">0</span></div>
+            <div id="studentStatsSummary" class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center gap-3 self-start sm:self-center flex-wrap">
+                <div>Đã nộp: <span id="statTotalAttempts" class="font-extrabold text-indigo-700">0</span></div>
+                <div class="h-4 w-px bg-slate-300"></div>
+                <div>Đang làm: <span id="statInProgressCount" class="font-extrabold text-blue-600">0</span></div>
                 <div class="h-4 w-px bg-slate-300"></div>
                 <div>Điểm TB: <span id="statAvgScore" class="font-extrabold text-emerald-700">--</span></div>
             </div>
@@ -107,10 +109,10 @@
 
         <!-- Khu vực lịch sử làm bài (ẩn/hiện khi bấm nút Lịch sử) -->
         <section id="historySection" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
-            <div class="bg-slate-800 text-white px-5 py-4 flex items-center justify-between gap-3">
+            <div class="bg-slate-800 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <h2 class="text-base sm:text-lg font-extrabold">Lịch sử làm bài đã lưu</h2>
-                    <p class="text-xs text-slate-300 mt-0.5">Dữ liệu được lưu cục bộ trên trình duyệt của bạn.</p>
+                    <p class="text-xs text-slate-300 mt-0.5">Tự động lưu từng lượt làm bài (cả đang làm dở và đã nộp) trên trình duyệt.</p>
                 </div>
                 <div class="flex items-center gap-2">
                     <button id="btnClearHistory" type="button" class="text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 px-3 py-1.5 rounded-lg transition cursor-pointer">
@@ -120,6 +122,11 @@
                         Đóng
                     </button>
                 </div>
+            </div>
+            <div id="historyFilterBar" class="px-4 sm:px-5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center gap-2 flex-wrap">
+                <button type="button" data-filter="all" class="history-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer bg-slate-800 text-white">Tất cả</button>
+                <button type="button" data-filter="submitted" class="history-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Đã nộp</button>
+                <button type="button" data-filter="in_progress" class="history-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100">Đang làm dở</button>
             </div>
             <div id="historyList" class="p-4 sm:p-5 max-h-96 overflow-y-auto space-y-2.5">
                 <!-- Danh sách lịch sử được render bằng JS -->
@@ -148,14 +155,19 @@
             </div>
             <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
                 <p class="text-xs sm:text-sm text-slate-600">
-                    Xem lại chi tiết bên dưới: <span class="font-semibold text-emerald-700">Màu xanh lá</span> là đáp án đúng, <span class="font-semibold text-rose-600">Màu đỏ</span> là đáp án sai bạn đã chọn.
+                    Xem lại chi tiết bên dưới: <span class="font-semibold text-emerald-700">Màu xanh lá</span> là đáp án đúng, <span class="font-semibold text-rose-600">Màu đỏ</span> là đáp án sai, <span class="font-semibold text-amber-600">Màu vàng</span> là chưa trả lời.
                 </p>
-                <button id="btnNewQuizResult" type="button" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow cursor-pointer flex items-center justify-center gap-2">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                    <span>Làm đề mới</span>
-                </button>
+                <div class="w-full sm:w-auto flex items-center gap-2">
+                    <button id="btnBackToHistory" type="button" class="hidden flex-1 sm:flex-none bg-slate-200 hover:bg-slate-300 active:scale-95 transition text-slate-800 font-bold text-sm px-4 py-2.5 rounded-xl cursor-pointer">
+                        Xem lịch sử
+                    </button>
+                    <button id="btnNewQuizResult" type="button" class="flex-1 sm:flex-none bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow cursor-pointer flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Làm đề mới</span>
+                    </button>
+                </div>
             </div>
         </section>
 
@@ -536,17 +548,49 @@
         let currentQuestions = [];
         let userAnswers = {};
         let isSubmitted = false;
+        let currentAttemptId = null;
+        let currentAttemptCreatedAt = null;
+        let isViewingSavedHistory = false;
+        let historyFilter = 'all';
         let studentName = '';
         let quizHistory = [];
         let modalConfirmAction = null;
         let modalCancelAction = null;
 
+        function generateAttemptId() {
+            return 'att_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeHistoryEntry(entry) {
+            if (!entry || typeof entry !== 'object') return null;
+            const total = Array.isArray(entry.questions) ? entry.questions.length : (entry.total || 0);
+            const answersObj = entry.userAnswers && typeof entry.userAnswers === 'object' ? entry.userAnswers : {};
+            const status = entry.status === 'in_progress' ? 'in_progress' : 'submitted';
+            return Object.assign({}, entry, {
+                id: entry.id || generateAttemptId(),
+                status: status,
+                total: total,
+                answered: Object.keys(answersObj).length,
+                userAnswers: answersObj,
+                date: entry.date || entry.updatedAt || entry.createdAt || new Date().toISOString()
+            });
+        }
+
         function loadSavedData() {
             try {
                 studentName = localStorage.getItem(STORAGE_KEYS.studentName) || '';
                 const rawHistory = localStorage.getItem(STORAGE_KEYS.history);
-                quizHistory = rawHistory ? JSON.parse(rawHistory) : [];
-                if (!Array.isArray(quizHistory)) quizHistory = [];
+                const parsed = rawHistory ? JSON.parse(rawHistory) : [];
+                quizHistory = Array.isArray(parsed) ? parsed.map(normalizeHistoryEntry).filter(Boolean) : [];
             } catch (e) {
                 studentName = '';
                 quizHistory = [];
@@ -580,9 +624,46 @@
             renderHistoryList();
         }
 
+        function upsertInProgressHistory() {
+            if (isSubmitted || isViewingSavedHistory || !currentAttemptId) return;
+            const answeredCount = Object.keys(userAnswers).length;
+            if (answeredCount === 0) return;
+
+            const nowIso = new Date().toISOString();
+            const displayName = studentName || 'Học sinh chưa khai tên';
+            const subject = SUBJECTS[activeSubjectKey];
+            const entryData = {
+                id: currentAttemptId,
+                status: 'in_progress',
+                studentName: displayName,
+                subjectKey: activeSubjectKey,
+                subjectName: subject ? subject.name : activeSubjectKey,
+                selectedQuizSize: selectedQuizSize,
+                answered: answeredCount,
+                total: currentQuestions.length,
+                createdAt: currentAttemptCreatedAt || nowIso,
+                updatedAt: nowIso,
+                date: nowIso,
+                questions: currentQuestions,
+                userAnswers: Object.assign({}, userAnswers)
+            };
+
+            const existingIdx = quizHistory.findIndex(function (item) {
+                return item.id === currentAttemptId;
+            });
+            if (existingIdx >= 0) {
+                quizHistory.splice(existingIdx, 1);
+            }
+            quizHistory.unshift(entryData);
+            saveHistory();
+        }
+
         function saveInProgress() {
+            if (isViewingSavedHistory) return;
             try {
                 const payload = {
+                    attemptId: currentAttemptId,
+                    createdAt: currentAttemptCreatedAt,
                     activeSubjectKey: activeSubjectKey,
                     selectedQuizSize: selectedQuizSize,
                     currentQuestions: currentQuestions,
@@ -611,21 +692,29 @@
         }
 
         function renderHistoryStats() {
-            const total = quizHistory.length;
+            const submittedEntries = quizHistory.filter(function (item) {
+                return item.status !== 'in_progress';
+            });
+            const inProgressEntries = quizHistory.filter(function (item) {
+                return item.status === 'in_progress';
+            });
+
             const badge = document.getElementById('historyCountBadge');
             const statTotal = document.getElementById('statTotalAttempts');
+            const statInProgress = document.getElementById('statInProgressCount');
             const statAvg = document.getElementById('statAvgScore');
 
-            if (badge) badge.textContent = String(total);
-            if (statTotal) statTotal.textContent = String(total);
+            if (badge) badge.textContent = String(quizHistory.length);
+            if (statTotal) statTotal.textContent = String(submittedEntries.length);
+            if (statInProgress) statInProgress.textContent = String(inProgressEntries.length);
             if (statAvg) {
-                if (total === 0) {
+                if (submittedEntries.length === 0) {
                     statAvg.textContent = '--';
                 } else {
-                    const sum = quizHistory.reduce(function (acc, item) {
+                    const sum = submittedEntries.reduce(function (acc, item) {
                         return acc + parseFloat(item.score || 0);
                     }, 0);
-                    statAvg.textContent = (sum / total).toFixed(2);
+                    statAvg.textContent = (sum / submittedEntries.length).toFixed(2);
                 }
             }
         }
@@ -634,35 +723,90 @@
             const listEl = document.getElementById('historyList');
             if (!listEl) return;
 
+            // Cập nhật trạng thái nút filter
+            document.querySelectorAll('.history-filter-btn').forEach(function (btn) {
+                const f = btn.getAttribute('data-filter');
+                if (f === historyFilter) {
+                    btn.className = 'history-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer bg-slate-800 text-white';
+                } else {
+                    btn.className = 'history-filter-btn text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer bg-white text-slate-600 border border-slate-200 hover:bg-slate-100';
+                }
+            });
+
+            const filtered = quizHistory.filter(function (entry) {
+                if (historyFilter === 'submitted') return entry.status !== 'in_progress';
+                if (historyFilter === 'in_progress') return entry.status === 'in_progress';
+                return true;
+            });
+
             if (quizHistory.length === 0) {
-                listEl.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Chưa có lịch sử làm bài nào. Hãy hoàn thành một bài kiểm tra để lưu điểm nhé!</div>';
+                listEl.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Chưa có lịch sử làm bài nào. Hãy bắt đầu trả lời câu hỏi để hệ thống tự động lưu nhé!</div>';
+                return;
+            }
+
+            if (filtered.length === 0) {
+                const label = historyFilter === 'in_progress' ? 'đang làm dở' : 'đã nộp';
+                listEl.innerHTML = `<div class="text-center text-sm text-slate-500 py-8">Không có lượt làm bài ${label} nào.</div>`;
                 return;
             }
 
             listEl.innerHTML = '';
-            quizHistory.forEach(function (entry, idx) {
-                const scoreNum = parseFloat(entry.score);
-                const scoreColor = scoreNum >= 8
-                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
-                    : scoreNum >= 5
-                        ? 'bg-amber-100 text-amber-800 border-amber-200'
-                        : 'bg-rose-100 text-rose-800 border-rose-200';
+            filtered.forEach(function (entry) {
+                const originalIdx = quizHistory.indexOf(entry);
+                const attemptNumber = quizHistory.length - originalIdx;
+                const isDraft = entry.status === 'in_progress';
+                const answeredCount = entry.answered !== undefined ? entry.answered : Object.keys(entry.userAnswers || {}).length;
+                const safeName = escapeHtml(entry.studentName || 'Học sinh chưa khai tên');
+                const safeSubject = escapeHtml(entry.subjectName || '');
+
+                let rightBadgeHtml = '';
+                let actionBtnHtml = '';
+                let detailLine = '';
+
+                if (isDraft) {
+                    rightBadgeHtml = `<span class="text-xs font-extrabold px-2.5 py-1.5 rounded-xl border bg-blue-50 text-blue-700 border-blue-200 whitespace-nowrap">Đang làm ${answeredCount}/${entry.total}</span>`;
+                    if (entry.questions && entry.questions.length > 0) {
+                        actionBtnHtml = `<button type="button" data-resume-id="${escapeHtml(entry.id)}" class="btn-resume-history text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap">Làm tiếp</button>`;
+                    }
+                    detailLine = `Lần ${attemptNumber} • Cập nhật ${formatDateTime(entry.updatedAt || entry.date)} • Đã chọn ${answeredCount}/${entry.total} câu`;
+                } else {
+                    const scoreNum = parseFloat(entry.score);
+                    const scoreColor = scoreNum >= 8
+                        ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                        : scoreNum >= 5
+                            ? 'bg-amber-100 text-amber-800 border-amber-200'
+                            : 'bg-rose-100 text-rose-800 border-rose-200';
+                    rightBadgeHtml = `<span class="text-sm sm:text-base font-extrabold px-3 py-1 rounded-xl border ${scoreColor} whitespace-nowrap">${escapeHtml(entry.score)} điểm</span>`;
+                    if (entry.questions && entry.questions.length > 0) {
+                        actionBtnHtml = `<button type="button" data-review-id="${escapeHtml(entry.id)}" class="btn-review-history text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg transition cursor-pointer whitespace-nowrap">Xem lại</button>`;
+                    }
+                    detailLine = `Lần ${attemptNumber} • Nộp lúc ${formatDateTime(entry.submittedAt || entry.date)} • Đúng ${entry.correct}/${entry.total} câu`;
+                }
+
+                const isCurrentActive = !isSubmitted && !isViewingSavedHistory && entry.id === currentAttemptId;
+                const currentPill = isCurrentActive
+                    ? '<span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-blue-600 text-white">Hiện tại</span>'
+                    : '';
 
                 const row = document.createElement('div');
-                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200';
+                row.className = `flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 rounded-xl border ${isCurrentActive ? 'bg-blue-50/60 border-blue-300' : 'bg-slate-50 border-slate-200'}`;
                 row.innerHTML = `
                     <div class="space-y-0.5">
                         <div class="flex items-center gap-2 flex-wrap">
-                            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">${entry.subjectName}</span>
-                            <span class="text-sm font-bold text-slate-800">${entry.studentName || 'Học sinh chưa khai tên'}</span>
+                            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">${safeSubject}</span>
+                            ${currentPill}
+                            <span class="text-sm font-bold text-slate-800">${safeName}</span>
                         </div>
                         <div class="text-xs text-slate-500">
-                            Lần ${quizHistory.length - idx} • ${formatDateTime(entry.date)} • Đúng ${entry.correct}/${entry.total} câu
+                            ${detailLine}
                         </div>
                     </div>
-                    <div class="flex items-center gap-2 self-start sm:self-center">
-                        <span class="text-base font-extrabold px-3 py-1 rounded-xl border ${scoreColor}">${entry.score} điểm</span>
-                        ${entry.questions && entry.questions.length > 0 ? `<button type="button" data-review-idx="${idx}" class="btn-review-history text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">Xem lại</button>` : ''}
+                    <div class="flex items-center gap-2 self-start sm:self-center flex-wrap">
+                        ${rightBadgeHtml}
+                        ${actionBtnHtml}
+                        <button type="button" data-delete-id="${escapeHtml(entry.id)}" class="btn-delete-history text-xs font-bold text-rose-600 hover:bg-rose-100 border border-rose-200 bg-white px-2.5 py-1.5 rounded-lg transition cursor-pointer" title="Xóa lượt này">
+                            Xóa
+                        </button>
                     </div>
                 `;
                 listEl.appendChild(row);
@@ -670,19 +814,95 @@
 
             listEl.querySelectorAll('.btn-review-history').forEach(function (btn) {
                 btn.addEventListener('click', function () {
-                    const entryIdx = parseInt(btn.getAttribute('data-review-idx'), 10);
-                    viewHistoryEntry(entryIdx);
+                    viewHistoryEntry(btn.getAttribute('data-review-id'));
+                });
+            });
+
+            listEl.querySelectorAll('.btn-resume-history').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    resumeHistoryEntry(btn.getAttribute('data-resume-id'));
+                });
+            });
+
+            listEl.querySelectorAll('.btn-delete-history').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const entryId = btn.getAttribute('data-delete-id');
+                    showModal(
+                        'Xóa lượt làm bài này?',
+                        'Bản lưu của lượt làm bài này sẽ bị xóa khỏi trình duyệt.',
+                        function () {
+                            deleteHistoryEntry(entryId);
+                        },
+                        'Xóa'
+                    );
                 });
             });
         }
 
-        function viewHistoryEntry(entryIdx) {
-            const entry = quizHistory[entryIdx];
+        function deleteHistoryEntry(entryId) {
+            const idx = quizHistory.findIndex(function (item) {
+                return item.id === entryId;
+            });
+            if (idx === -1) return;
+            quizHistory.splice(idx, 1);
+            if (entryId === currentAttemptId) {
+                clearInProgress();
+            }
+            saveHistory();
+        }
+
+        function resumeHistoryEntry(entryId) {
+            const entry = quizHistory.find(function (item) {
+                return item.id === entryId && item.status === 'in_progress';
+            });
             if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) return;
 
-            activeSubjectKey = entry.subjectKey || 'math';
+            activeSubjectKey = SUBJECTS[entry.subjectKey] ? entry.subjectKey : 'math';
+            selectedQuizSize = entry.selectedQuizSize || entry.questions.length;
             currentQuestions = entry.questions;
-            userAnswers = entry.userAnswers || {};
+            userAnswers = Object.assign({}, entry.userAnswers || {});
+            isSubmitted = false;
+            isViewingSavedHistory = false;
+            currentAttemptId = entry.id;
+            currentAttemptCreatedAt = entry.createdAt || entry.date;
+
+            const selectEl = document.getElementById('questionCountSelect');
+            if (selectEl) {
+                const matchOpt = Array.from(selectEl.options).some(function (o) {
+                    return o.value === String(selectedQuizSize);
+                });
+                selectEl.value = matchOpt ? String(selectedQuizSize) : String(currentQuestions.length);
+            }
+
+            const subject = SUBJECTS[activeSubjectKey];
+            const badge = document.getElementById('currentSubjectBadge');
+            badge.textContent = subject.name;
+            badge.className = `text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${subject.badgeClass}`;
+            document.getElementById('currentBankInfo').textContent = `Ngân hàng ${subject.questions.length} câu`;
+
+            document.getElementById('historySection').classList.add('hidden');
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('submitBar').classList.remove('hidden');
+
+            saveInProgress();
+            renderTabs();
+            renderNavGrid();
+            renderQuestions();
+            updateProgress();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function viewHistoryEntry(entryId) {
+            const entry = quizHistory.find(function (item) {
+                return item.id === entryId;
+            });
+            if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) return;
+
+            isViewingSavedHistory = true;
+            activeSubjectKey = SUBJECTS[entry.subjectKey] ? entry.subjectKey : 'math';
+            currentQuestions = entry.questions;
+            userAnswers = Object.assign({}, entry.userAnswers || {});
             isSubmitted = true;
 
             const subject = SUBJECTS[activeSubjectKey] || { name: entry.subjectName, badgeClass: 'bg-indigo-100 text-indigo-800', questions: [] };
@@ -694,11 +914,14 @@
             document.getElementById('resultSubjectName').textContent = entry.subjectName;
             document.getElementById('resultScore').textContent = entry.score;
             document.getElementById('resultCorrectCount').textContent = `${entry.correct}/${entry.total}`;
-            document.getElementById('resultComment').textContent = `Đang xem lại lượt làm bài lúc ${formatDateTime(entry.date)}.`;
+            document.getElementById('resultComment').textContent = `Đang xem lại lượt làm bài nộp lúc ${formatDateTime(entry.submittedAt || entry.date)}.`;
             const studentLine = document.getElementById('resultStudentLine');
             if (studentLine) {
                 studentLine.textContent = `Học sinh: ${entry.studentName || 'Học sinh chưa khai tên'} • Bản lưu lịch sử`;
             }
+
+            const btnBack = document.getElementById('btnBackToHistory');
+            if (btnBack) btnBack.classList.remove('hidden');
 
             document.getElementById('historySection').classList.add('hidden');
             document.getElementById('resultSection').classList.remove('hidden');
@@ -870,6 +1093,8 @@
                     const userChoice = userAnswers[idx];
                     if (userChoice === item.answer) {
                         colorClass = 'bg-emerald-500 text-white border-emerald-600';
+                    } else if (userChoice === undefined) {
+                        colorClass = 'bg-amber-400 text-white border-amber-500';
                     } else {
                         colorClass = 'bg-rose-500 text-white border-rose-600';
                     }
@@ -998,6 +1223,7 @@
             if (isSubmitted) return;
             userAnswers[qIdx] = optIdx;
             saveInProgress();
+            upsertInProgressHistory();
             renderQuestions();
             renderNavGrid();
             updateProgress();
@@ -1011,7 +1237,13 @@
                 .map(prepareQuestion);
             userAnswers = {};
             isSubmitted = false;
+            isViewingSavedHistory = false;
+            currentAttemptId = generateAttemptId();
+            currentAttemptCreatedAt = new Date().toISOString();
             saveInProgress();
+
+            const btnBack = document.getElementById('btnBackToHistory');
+            if (btnBack) btnBack.classList.add('hidden');
 
             const badge = document.getElementById('currentSubjectBadge');
             badge.textContent = subject.name;
@@ -1034,7 +1266,7 @@
             if (!isSubmitted && Object.keys(userAnswers).length > 0) {
                 showModal(
                     'Chuyển môn học?',
-                    `Bạn đang làm dở môn ${SUBJECTS[activeSubjectKey].name}. Bạn có muốn chuyển sang môn ${SUBJECTS[newKey].name} và tạo đề mới không?`,
+                    `Bài làm môn ${SUBJECTS[activeSubjectKey].name} đã được tự động lưu (trạng thái "Đang làm dở") trong Lịch sử. Bạn có muốn chuyển sang môn ${SUBJECTS[newKey].name} và tạo đề mới không?`,
                     function () {
                         activeSubjectKey = newKey;
                         startNewQuiz();
@@ -1055,7 +1287,7 @@
             if (!isSubmitted && Object.keys(userAnswers).length > 0) {
                 showModal(
                     'Đổi số lượng câu hỏi?',
-                    'Bài làm hiện tại chưa được nộp. Nếu đổi số lượng câu, hệ thống sẽ tạo đề mới và đặt lại đáp án đã chọn.',
+                    'Bài làm hiện tại đã được tự động lưu trong Lịch sử. Nếu đổi số lượng câu, hệ thống sẽ tạo một lượt đề mới.',
                     function () {
                         selectedQuizSize = newSize;
                         startNewQuiz();
@@ -1128,20 +1360,40 @@
                 studentLine.textContent = `Học sinh: ${displayName} • Đã tự động lưu vào Lịch sử`;
             }
 
-            // Lưu kết quả vào lịch sử trên trình duyệt
-            quizHistory.unshift({
+            // Lưu kết quả vào lịch sử (cập nhật đúng lượt hiện tại nếu đã có)
+            const nowIso = new Date().toISOString();
+            const submittedEntry = {
+                id: currentAttemptId || generateAttemptId(),
+                status: 'submitted',
                 studentName: displayName,
                 subjectKey: activeSubjectKey,
                 subjectName: SUBJECTS[activeSubjectKey].name,
+                selectedQuizSize: selectedQuizSize,
                 score: score,
                 correct: correctCount,
+                answered: Object.keys(userAnswers).length,
                 total: total,
-                date: new Date().toISOString(),
+                createdAt: currentAttemptCreatedAt || nowIso,
+                submittedAt: nowIso,
+                updatedAt: nowIso,
+                date: nowIso,
                 questions: currentQuestions,
                 userAnswers: Object.assign({}, userAnswers)
+            };
+
+            const existingIdx = quizHistory.findIndex(function (item) {
+                return item.id === submittedEntry.id;
             });
+            if (existingIdx >= 0) {
+                quizHistory.splice(existingIdx, 1);
+            }
+            quizHistory.unshift(submittedEntry);
+            isViewingSavedHistory = false;
             saveHistory();
             clearInProgress();
+
+            const btnBack = document.getElementById('btnBackToHistory');
+            if (btnBack) btnBack.classList.remove('hidden');
 
             document.getElementById('resultSection').classList.remove('hidden');
             document.getElementById('submitBar').classList.add('hidden');
@@ -1194,10 +1446,27 @@
                         'Tất cả điểm số và quá trình làm bài đã lưu trên trình duyệt sẽ bị xóa vĩnh viễn.',
                         function () {
                             quizHistory = [];
+                            clearInProgress();
                             saveHistory();
                         },
                         'Xóa tất cả'
                     );
+                });
+            }
+
+            document.querySelectorAll('.history-filter-btn').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    historyFilter = btn.getAttribute('data-filter') || 'all';
+                    renderHistoryList();
+                });
+            });
+
+            const btnBackToHistory = document.getElementById('btnBackToHistory');
+            if (btnBackToHistory && historySection) {
+                btnBackToHistory.addEventListener('click', function () {
+                    renderHistoryList();
+                    historySection.classList.remove('hidden');
+                    historySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
             }
 
@@ -1253,20 +1522,34 @@
                 });
             }
 
-            // Khôi phục bài đang làm dở nếu có, ngược lại tự động tải đề mới 15 câu
+            // Khôi phục bài đang làm dở nếu có (cho tất cả các môn), ngược lại tự động tải đề mới 15 câu
             let restored = false;
             try {
                 const rawInProgress = localStorage.getItem(STORAGE_KEYS.inProgress);
                 if (rawInProgress) {
                     const saved = JSON.parse(rawInProgress);
-                    if (saved && !saved.isSubmitted && Array.isArray(saved.currentQuestions) && saved.currentQuestions.length > 0 && saved.activeSubjectKey === 'math') {
-                        activeSubjectKey = 'math';
+                    if (
+                        saved &&
+                        !saved.isSubmitted &&
+                        Array.isArray(saved.currentQuestions) &&
+                        saved.currentQuestions.length > 0 &&
+                        SUBJECTS[saved.activeSubjectKey]
+                    ) {
+                        activeSubjectKey = saved.activeSubjectKey;
                         selectedQuizSize = saved.selectedQuizSize || 15;
                         currentQuestions = saved.currentQuestions;
                         userAnswers = saved.userAnswers || {};
                         isSubmitted = false;
+                        isViewingSavedHistory = false;
+                        currentAttemptId = saved.attemptId || generateAttemptId();
+                        currentAttemptCreatedAt = saved.createdAt || new Date().toISOString();
 
-                        if (selectEl) selectEl.value = String(selectedQuizSize);
+                        if (selectEl) {
+                            const matchOpt = Array.from(selectEl.options).some(function (o) {
+                                return o.value === String(selectedQuizSize);
+                            });
+                            selectEl.value = matchOpt ? String(selectedQuizSize) : '15';
+                        }
 
                         const subject = SUBJECTS[activeSubjectKey];
                         const badge = document.getElementById('currentSubjectBadge');
@@ -1276,6 +1559,11 @@
 
                         document.getElementById('resultSection').classList.add('hidden');
                         document.getElementById('submitBar').classList.remove('hidden');
+
+                        // Đảm bảo lượt đang làm dở có mặt trong lịch sử nếu đã chọn ít nhất 1 câu
+                        if (Object.keys(userAnswers).length > 0) {
+                            upsertInProgressHistory();
+                        }
 
                         renderTabs();
                         renderNavGrid();
