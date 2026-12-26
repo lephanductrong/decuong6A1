@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Trắc nghiệm Cuối Học kì 1 - Lớp 6A1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        /* Tùy chỉnh thanh cuộn cho danh sách tab trên mobile */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-teal-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+                        Ôn tập Trắc nghiệm Cuối Học kì 1 - Lớp 6A1
+                    </h1>
+                    <p class="text-blue-100 text-xs sm:text-sm font-medium mt-0.5">
+                        THCS Kim Giang • Năm học 2026 - 2027
+                    </p>
+                </div>
+
+                <!-- Điều khiển số lượng câu & nút Đề mới -->
+                <div class="flex items-center gap-2 self-start sm:self-center">
+                    <div class="flex items-center gap-1.5 bg-white/15 border border-white/30 rounded-xl px-2.5 py-1.5 backdrop-blur-sm">
+                        <label for="questionCountSelect" class="text-xs font-semibold text-blue-50 whitespace-nowrap">Số câu:</label>
+                        <select id="questionCountSelect" class="bg-white text-indigo-800 text-xs sm:text-sm font-bold rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-teal-300 cursor-pointer">
+                            <option value="5">5 câu</option>
+                            <option value="10">10 câu</option>
+                            <option value="15" selected>15 câu</option>
+                            <option value="20">20 câu</option>
+                            <option value="25">25 câu</option>
+                            <option value="30">30 câu</option>
+                            <option value="all">Tất cả</option>
+                        </select>
+                    </div>
+                    <button id="btnHistoryTop" type="button" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white active:scale-95 transition font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span>Lịch sử</span>
+                        <span id="historyCountBadge" class="bg-white text-indigo-700 text-[11px] font-extrabold px-1.5 py-0.5 rounded-full leading-none">0</span>
+                    </button>
+                    <button id="btnNewQuizTop" type="button" class="bg-white text-indigo-700 hover:bg-blue-50 active:scale-95 transition font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                        </svg>
+                        <span>Đề mới</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Thanh 4 Tab môn học -->
+            <nav id="subjectTabs" class="flex items-center gap-2 mt-4 overflow-x-auto no-scrollbar pb-1" aria-label="Chọn môn học">
+                <!-- Tabs được tạo động bằng JavaScript -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
+
+        <!-- Khai báo thông tin học sinh -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-3 flex-1">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5.121 17.804A13.937 13.937 0 0112 16c2.5 0 4.847.655 6.879 1.804M15 10a3 3 0 11-6 0 3 3 0 016 0zm6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </div>
+                <div class="flex-1">
+                    <label for="studentNameInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500">
+                        Họ và tên học sinh (tự động lưu trên trình duyệt)
+                    </label>
+                    <div class="flex items-center gap-2 mt-1">
+                        <input id="studentNameInput" type="text" placeholder="Nhập họ và tên của bạn..." class="w-full sm:max-w-xs text-sm font-semibold text-slate-800 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                        <span id="studentSavedStatus" class="hidden text-xs font-semibold text-emerald-600 whitespace-nowrap">Đã lưu</span>
+                    </div>
+                </div>
+            </div>
+            <div id="studentStatsSummary" class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 flex items-center gap-3 self-start sm:self-center">
+                <div>Lượt làm: <span id="statTotalAttempts" class="font-extrabold text-indigo-700">0</span></div>
+                <div class="h-4 w-px bg-slate-300"></div>
+                <div>Điểm TB: <span id="statAvgScore" class="font-extrabold text-emerald-700">--</span></div>
+            </div>
+        </section>
+
+        <!-- Khu vực lịch sử làm bài (ẩn/hiện khi bấm nút Lịch sử) -->
+        <section id="historySection" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-slate-800 text-white px-5 py-4 flex items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-base sm:text-lg font-extrabold">Lịch sử làm bài đã lưu</h2>
+                    <p class="text-xs text-slate-300 mt-0.5">Dữ liệu được lưu cục bộ trên trình duyệt của bạn.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="btnClearHistory" type="button" class="text-xs font-bold bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/30 px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        Xóa tất cả
+                    </button>
+                    <button id="btnCloseHistory" type="button" class="text-xs font-bold bg-white/15 hover:bg-white/25 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">
+                        Đóng
+                    </button>
+                </div>
+            </div>
+            <div id="historyList" class="p-4 sm:p-5 max-h-96 overflow-y-auto space-y-2.5">
+                <!-- Danh sách lịch sử được render bằng JS -->
+            </div>
+        </section>
+
+        <!-- Khu vực kết quả (ẩn cho đến khi nộp bài) -->
+        <section id="resultSection" class="hidden bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 via-blue-600 to-teal-600 text-white px-6 py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-100 mb-1">Kết quả bài làm</div>
+                    <h2 id="resultSubjectName" class="text-xl sm:text-2xl font-extrabold">Toán 6</h2>
+                    <p id="resultStudentLine" class="text-teal-100 text-xs sm:text-sm font-semibold mt-1"></p>
+                    <p id="resultComment" class="text-blue-100 text-sm mt-1">Hãy tiếp tục phát huy nhé!</p>
+                </div>
+                <div class="mt-4 sm:mt-0 flex items-center justify-center gap-4">
+                    <div class="bg-white text-indigo-800 rounded-2xl px-5 py-3 shadow-inner text-center min-w-[110px]">
+                        <div class="text-xs font-semibold text-slate-500 uppercase">Điểm số</div>
+                        <div id="resultScore" class="text-3xl font-extrabold leading-tight">0.00</div>
+                    </div>
+                    <div class="bg-white/15 border border-white/25 rounded-2xl px-5 py-3 text-center min-w-[110px]">
+                        <div class="text-xs font-semibold text-blue-100 uppercase">Số câu đúng</div>
+                        <div id="resultCorrectCount" class="text-2xl font-extrabold leading-tight">0/15</div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-6 py-4 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <p class="text-xs sm:text-sm text-slate-600">
+                    Xem lại chi tiết bên dưới: <span class="font-semibold text-emerald-700">Màu xanh lá</span> là đáp án đúng, <span class="font-semibold text-rose-600">Màu đỏ</span> là đáp án sai bạn đã chọn.
+                </p>
+                <button id="btnNewQuizResult" type="button" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 active:scale-95 transition text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow cursor-pointer flex items-center justify-center gap-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                    </svg>
+                    <span>Làm đề mới</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Bảng tiến độ & Nhảy nhanh -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span id="currentSubjectBadge" class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-800">
+                        Lịch sử & Địa lí 6
+                    </span>
+                    <span id="currentBankInfo" class="text-xs font-medium text-slate-500">
+                        Ngân hàng 40 câu
+                    </span>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-slate-700">
+                    Tiến độ: <span id="progressText" class="text-indigo-700">0 / 15 câu</span>
+                </div>
+            </div>
+
+            <!-- Thanh progress bar -->
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden mb-4">
+                <div id="progressBar" class="h-full bg-gradient-to-r from-indigo-500 to-teal-500 transition-all duration-300" style="width: 0%;"></div>
+            </div>
+
+            <!-- Bảng số thứ tự nhảy nhanh -->
+            <div>
+                <div class="text-xs font-semibold text-slate-500 mb-2">Nhảy nhanh đến câu hỏi:</div>
+                <div id="navGrid" class="flex flex-wrap gap-2">
+                    <!-- Các nút số thứ tự được tạo bằng JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Danh sách câu hỏi -->
+        <section id="questionsContainer" class="space-y-4">
+            <!-- Các câu hỏi sẽ được render tự động vào đây -->
+        </section>
+
+        <!-- Thanh nút nộp bài -->
+        <section id="submitBar" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-sm text-slate-600 text-center sm:text-left">
+                Kiểm tra lại các câu đã chọn trước khi nộp bài nhé!
+            </div>
+            <button id="btnSubmit" type="button" class="w-full sm:w-auto bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-95 transition text-white font-bold text-sm sm:text-base px-8 py-3 rounded-xl shadow-md cursor-pointer">
+                Nộp bài &amp; Xem kết quả
+            </button>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 py-5 border-t border-slate-200 bg-white mt-8">
+        Ứng dụng ôn tập trắc nghiệm Cuối Học kì 1 • Lớp 6A1 • THCS Kim Giang (2026 - 2027)
+    </footer>
+
+    <!-- Modal xác nhận tùy chỉnh (không dùng alert/confirm) -->
+    <div id="customModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 border border-slate-200">
+            <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900">Xác nhận</h3>
+            <p id="modalMessage" class="text-sm text-slate-600 mt-2 leading-relaxed"></p>
+            <div class="mt-6 flex items-center justify-end gap-2.5">
+                <button id="modalCancelBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition cursor-pointer">
+                    Hủy
+                </button>
+                <button id="modalConfirmBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-indigo-600 hover:bg-indigo-700 transition cursor-pointer">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. NGÂN HÀNG CÂU HỎI (4 MÔN HỌC)
+        // ============================================================
+        const SUBJECTS = {
+            lsdl: {
+                name: 'Lịch sử & Địa lí 6',
+                badgeClass: 'bg-indigo-100 text-indigo-800',
+                questions: [
+                    // Phần Lịch sử (20 câu)
+                    { tag: 'Lịch sử', q: 'Con người đã phát hiện và đưa vào sử dụng các kim loại theo thứ tự nào sau đây?', options: ['Sắt - đồng đỏ - đồng thau.', 'Đồng thau - sắt - đồng đỏ.', 'Sắt - đồng thau - đồng đỏ.', 'Đồng đỏ - đồng thau - sắt.'], answer: 3 },
+                    { tag: 'Lịch sử', q: 'Khoảng cuối thiên niên kỉ II – đầu thiên niên kỉ I TCN, cư dân ở nhiều khu vực trên thế giới đã biết sử dụng kim loại nào để chế tác công cụ lao động?', options: ['Đồng đỏ.', 'Đồng thau.', 'Sắt.', 'Vàng.'], answer: 2 },
+                    { tag: 'Lịch sử', q: 'Việc sử dụng công cụ lao động bằng kim loại mang lại chuyển biến trực tiếp nào cho đời sống vật chất của người nguyên thủy?', options: ['Con người bắt đầu biết dùng lửa để sưởi ấm.', 'Khai phá đất hoang, mở rộng diện tích trồng trọt.', 'Chuyển từ sống trên cây xuống sống trên mặt đất.', 'Bắt đầu biết ghè đẽo đá để làm công cụ lao động.'], answer: 1 },
+                    { tag: 'Lịch sử', q: 'Sự xuất hiện của của cải dư thừa và công cụ kim loại đã tác động thế nào đến cơ cấu xã hội của người nguyên thủy?', options: ['Mọi người trong thị tộc đều bình đẳng, cùng làm cùng hưởng.', 'Quan hệ huyết thống trong thị tộc ngày càng bền chặt hơn.', 'Người phụ nữ giữ vai trò quyết định trong xã hội.', 'Xã hội bắt đầu có phân hóa giàu - nghèo, xuất hiện tư hữu.'], answer: 3 },
+                    { tag: 'Lịch sử', q: 'Vị vua nào đã thống nhất các công xã, lập nên Nhà nước Ai Cập cổ đại?', options: ['Ốc-ta-vi-út.', 'Pê-ri-clét.', 'Mê-nét.', 'Ha-mu-ra-bi.'], answer: 2 },
+                    { tag: 'Lịch sử', q: 'Người Ai Cập cổ đại rất giỏi về hình học chủ yếu xuất phát từ nhu cầu:', options: ['quan sát thiên văn để làm lịch.', 'buôn bán, trao đổi hàng hóa.', 'đo đạc lại ruộng đất hàng năm.', 'phân chia mùa vụ sản xuất.'], answer: 2 },
+                    { tag: 'Lịch sử', q: 'Ở Lưỡng Hà cổ đại, vua được gọi là:', options: ['En-xi.', 'Thiên tử.', 'Tổng thống.', 'Pha-ra-ông.'], answer: 0 },
+                    { tag: 'Lịch sử', q: 'Hệ số đếm lấy 60 làm cơ sở là thành tựu văn hóa của cư dân:', options: ['Ai Cập cổ đại.', 'Ấn Độ cổ đại.', 'Trung Quốc cổ đại.', 'Lưỡng Hà cổ đại.'], answer: 3 },
+                    { tag: 'Lịch sử', q: 'Người Lưỡng Hà giỏi về số học do nhu cầu:', options: ['buôn bán, trao đổi hàng hóa.', 'xây dựng các công trình kiến trúc.', 'quan sát thiên văn để làm lịch.', 'chế tạo vũ khí phục vụ chiến tranh.'], answer: 0 },
+                    { tag: 'Lịch sử', q: 'Trong chế độ đẳng cấp Vác-na ở Ấn Độ cổ đại, đẳng cấp cao nhất là:', options: ['Su-đra.', 'Bra-man.', 'Ksa-tri-a.', 'Vai-si-a.'], answer: 1 },
+                    { tag: 'Lịch sử', q: 'Sông Hằng có vai trò quan trọng đối với nền văn minh Ấn Độ cổ đại vì:', options: ['đây là tuyến đường thủy duy nhất nối Ấn Độ với các nước phương Tây.', 'lưu vực sông tập trung nhiều mỏ vàng bạc, kim cương và đá quý.', 'sông cung cấp nguồn nước và bồi đắp phù sa màu mỡ cho đồng bằng.', 'sông tạo thành bức tường thành tự nhiên ngăn cách Ấn Độ với thế giới.'], answer: 2 },
+                    { tag: 'Lịch sử', q: 'Vì sao nền văn minh Ấn Độ cổ đại hình thành sớm ở lưu vực sông Ấn?', options: ['Nhiều dãy núi cao bao quanh.', 'Nguồn nước dồi dào, phù sa màu mỡ.', 'Nhiều sa mạc rộng lớn.', 'Nhiều vịnh biển, giàu khoáng sản.'], answer: 1 },
+                    { tag: 'Lịch sử', q: 'Ấn Độ là quê hương của:', options: ['Ấn Độ giáo và Ki-tô giáo.', 'Ấn Độ giáo và Hồi giáo.', 'Phật giáo và Hồi giáo.', 'Ấn Độ giáo và Phật giáo.'], answer: 3 },
+                    { tag: 'Lịch sử', q: 'Người Trung Quốc đã xây dựng nền văn minh đầu tiên ở lưu vực sông:', options: ['Ti-gơ-rơ.', 'Hằng.', 'Nin.', 'Hoàng Hà.'], answer: 3 },
+                    { tag: 'Lịch sử', q: 'Hai dòng sông gắn liền với sự hình thành và phát triển của Trung Quốc cổ đại là:', options: ['sông Ấn và sông Hằng.', 'sông Nin và sông Ti-gơ-rơ.', 'sông Hoàng Hà và sông Trường Giang.', 'sông Ti-gơ-rơ và sông Ơ-phơ-rát.'], answer: 2 },
+                    { tag: 'Lịch sử', q: 'Công trình kiến trúc nào sau đây là của người Hy Lạp cổ đại?', options: ['Đền Pác-tê-nông.', 'Kim tự tháp Gi-za.', 'Vườn treo Ba-bi-lon.', 'Đấu trường Cô-li-dê.'], answer: 0 },
+                    { tag: 'Lịch sử', q: 'Nền văn minh Hy Lạp cổ đại được hình thành đầu tiên ở khu vực nào sau đây?', options: ['Lưu vực sông Nin.', 'Phía nam bán đảo Ban-căng.', 'Bán đảo I-ta-li-a.', 'Lưu vực sông Hằng.'], answer: 1 },
+                    { tag: 'Lịch sử', q: 'Điểm giống nhau về điều kiện tự nhiên của Hy Lạp và La Mã cổ đại là có:', options: ['nhiều đồng bằng rộng lớn, màu mỡ.', 'đường bờ biển dài, nhiều vũng, vịnh.', 'khí hậu nhiệt đới gió mùa ẩm.', 'địa hình bằng phẳng, ít bị chia cắt.'], answer: 1 },
+                    { tag: 'Lịch sử', q: 'Thủ công nghiệp và thương nghiệp ở Hy Lạp và La Mã cổ đại phát triển mạnh chủ yếu nhờ ưu thế nào về điều kiện tự nhiên?', options: ['đồng bằng rộng, bằng phẳng, màu mỡ.', 'giàu khoáng sản, nhiều vũng vịnh biển.', 'khí hậu nóng ẩm, nguồn nước dồi dào.', 'đồng cỏ rộng lớn, mưa nhiều quanh năm.'], answer: 1 },
+                    { tag: 'Lịch sử', q: 'Vì sao nông nghiệp trồng trọt không phát triển mạnh ở Hy Lạp và La Mã cổ đại?', options: ['Sông ngòi nhỏ, ngắn, ít nước.', 'Đồng bằng nhỏ hẹp, kém phì nhiêu.', 'Phần lớn diện tích là hoang mạc.', 'Khí hậu quanh năm lạnh giá, ít mưa.'], answer: 1 },
+                    // Phần Địa lí (20 câu)
+                    { tag: 'Địa lí', q: 'Trong tầng đối lưu, trung bình cứ lên cao 100m, nhiệt độ giảm:', options: ['0,4°C.', '0,6°C.', '0,8°C.', '1°C.'], answer: 1 },
+                    { tag: 'Địa lí', q: 'Khối khí nào có tính chất ẩm?', options: ['Khối khí lục địa.', 'Khối khí lạnh.', 'Khối khí đại dương.', 'Khối khí nóng.'], answer: 2 },
+                    { tag: 'Địa lí', q: 'Thành phần nào chiếm khoảng 21% không khí gần bề mặt đất?', options: ['Hơi nước.', 'Khí các-bô-níc.', 'Khí ô-xi.', 'Khí ni-tơ.'], answer: 2 },
+                    { tag: 'Địa lí', q: 'Không khí ở các vùng vĩ độ thấp nóng hơn ở các vùng vĩ độ cao là do:', options: ['độ ẩm trong không khí cao hơn.', 'góc chiếu của tia sáng Mặt Trời lớn hơn.', 'địa hình cao hơn, khí áp thấp hơn.', 'hoạt động thường xuyên của gió Mậu dịch.'], answer: 1 },
+                    { tag: 'Địa lí', q: 'Nhiệt độ không khí ở các vùng vĩ độ cao thấp hơn ở các vùng vĩ độ thấp là do:', options: ['địa hình cao hơn, khí áp thấp hơn.', 'độ ẩm trong không khí cao hơn.', 'hoạt động thường xuyên của gió Mậu dịch.', 'góc chiếu của tia sáng Mặt Trời nhỏ hơn.'], answer: 3 },
+                    { tag: 'Địa lí', q: 'Trên Trái Đất có mấy đai khí áp cao?', options: ['3.', '4.', '5.', '6.'], answer: 1 },
+                    { tag: 'Địa lí', q: 'Dụng cụ dùng để đo khí áp là:', options: ['nhiệt kế.', 'ẩm kế.', 'vũ kế.', 'khí áp kế.'], answer: 3 },
+                    { tag: 'Địa lí', q: 'Gió thổi thường xuyên từ các khu áp cao chí tuyến về khu áp thấp ở khoảng vĩ độ 60° là:', options: ['gió Mậu dịch.', 'gió Tây ôn đới.', 'gió Đông cực.', 'gió mùa.'], answer: 1 },
+                    { tag: 'Địa lí', q: 'Vì sao gió không thổi thẳng từ khu vực khí áp cao tới khu vực khí áp thấp mà lại lệch hướng?', options: ['Quãng đường di chuyển dài.', 'Tác động của con người.', 'Vận động tự quay của Trái Đất.', 'Trái Đất quay quanh Mặt Trời.'], answer: 2 },
+                    { tag: 'Địa lí', q: 'Đơn vị đo nhiệt độ không khí được dùng phổ biến là:', options: ['mm.', '°C.', 'mb.', '%.'], answer: 1 },
+                    { tag: 'Địa lí', q: 'Nguồn cung cấp hơi nước chính cho khí quyển là:', options: ['sinh vật.', 'đất.', 'thực vật.', 'biển và đại dương.'], answer: 3 },
+                    { tag: 'Địa lí', q: 'Các khối khí có đặc tính khác nhau về nhiệt độ và độ ẩm là do:', options: ['nơi hình thành và bề mặt tiếp xúc khác nhau.', 'độ cao so với mực nước biển khác nhau.', 'tác động của lực Cô-ri-ô-lít ở hai bán cầu.', 'hướng di chuyển của các dải hội tụ nhiệt đới.'], answer: 0 },
+                    { tag: 'Địa lí', q: 'Khối khí nóng hình thành trên:', options: ['các vùng vĩ độ thấp.', 'các vùng đất liền.', 'các vùng vĩ độ cao.', 'các biển và đại dương.'], answer: 0 },
+                    { tag: 'Địa lí', q: 'Nếu không khí đã bão hòa hơi nước mà vẫn tiếp tục được bổ sung hơi nước hoặc bị lạnh đi thì sẽ xảy ra hiện tượng:', options: ['nóng chảy.', 'đông đặc.', 'bay hơi.', 'ngưng tụ.'], answer: 3 },
+                    { tag: 'Địa lí', q: 'Phần lớn khu vực xích đạo có lượng mưa:', options: ['trên 2000 mm.', 'dưới 500 mm.', 'từ 500 - 1000 mm.', 'từ 1000 - 2000 mm.'], answer: 0 },
+                    { tag: 'Địa lí', q: 'Trên Trái Đất có mấy đới khí hậu?', options: ['3.', '4.', '5.', '6.'], answer: 2 },
+                    { tag: 'Địa lí', q: 'Vì sao khi đo nhiệt độ không khí, người ta để nhiệt kế trong bóng râm và cách mặt đất 1,5 m?', options: ['Hạn chế sai lệch kết quả đo do ảnh hưởng của ánh sáng Mặt Trời và nhiệt độ mặt đất.', 'Bảo quản nhiệt kế để sử dụng lâu hơn và không ảnh hưởng đến sức khỏe của người đo.', 'Hạn chế sai lệch kết quả đo do nhiệt độ mặt đất và bảo quản nhiệt kế để sử dụng lâu hơn.', 'Hạn chế sai lệch kết quả do ánh sáng Mặt Trời, không ảnh hưởng đến sức khỏe người đo.'], answer: 0 },
+                    { tag: 'Địa lí', q: 'Đâu không phải đặc điểm của đới nóng?', options: ['Nhiệt độ cao quanh năm.', 'Gió Tín phong thổi thường xuyên.', 'Có 4 mùa xuân, hạ, thu, đông.', 'Lượng mưa nhiều 1 000 – 2 000 mm.'], answer: 2 },
+                    { tag: 'Địa lí', q: 'Đâu không phải là biểu hiện của biến đổi khí hậu?', options: ['Sự nóng lên toàn cầu.', 'Mực nước biển dâng.', 'Gia tăng dân số.', 'Gia tăng các thiên tai.'], answer: 2 },
+                    { tag: 'Địa lí', q: 'Biến đổi khí hậu là sự thay đổi của khí hậu trong một khoảng thời gian dài do tác động của:', options: ['điều kiện tự nhiên và hoạt động của con người.', 'điều kiện tự nhiên và hoạt động sản xuất nông nghiệp.', 'điều kiện tự nhiên và hoạt động sản xuất công nghiệp.', 'hoạt động sinh hoạt và sản xuất của con người.'], answer: 0 }
+                ]
+            },
+            eng: {
+                name: 'Tiếng Anh 6',
+                badgeClass: 'bg-sky-100 text-sky-800',
+                questions: [
+                    // I. Pronunciation (25 câu)
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 1', options: ['post', 'stop', 'clock', 'volleyball'], answer: 0 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 2', options: ['mother', 'some', 'come', 'homework'], answer: 3 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 3', options: ['goes', 'watches', 'dishes', 'classes'], answer: 0 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 4', options: ['lunch', 'funny', 'sun', 'computer'], answer: 3 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 5', options: ['greyhound', 'house', 'group', 'about'], answer: 2 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 6', options: ['heavy', 'ready', 'weather', 'peaceful'], answer: 3 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 7', options: ['quiet', 'police', 'office', 'picture'], answer: 1 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 8', options: ['cinema', 'cathedral', 'grocery', 'excellent'], answer: 1 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 9', options: ['bakery', 'place', 'plaster', 'station'], answer: 2 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 10', options: ['island', 'desert', 'physic', 'visit'], answer: 0 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 11', options: ['special', 'rice', 'she', 'should'], answer: 1 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 12', options: ['cook', 'calendar', 'celebrate', 'clean'], answer: 2 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 13', options: ['wish', 'machine', 'shrimp', 'watch'], answer: 3 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 14', options: ['decorate', 'calendar', 'celebrate', 'clean'], answer: 2 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 15', options: ['shopping', 'sugar', 'sure', 'summer'], answer: 3 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 16', options: ['centre', 'special', 'decide', 'rice'], answer: 1 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 17', options: ['cheap', 'sleepy', 'near', 'peaceful'], answer: 2 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 18', options: ['heavy', 'sea', 'team', 'street'], answer: 0 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 19', options: ['cheap', 'six', 'meet', 'she'], answer: 1 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 20', options: ['great', 'heat', 'cheek', 'peaceful'], answer: 0 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 21', options: ['noodles', 'shoulders', 'packets', 'tomatoes'], answer: 2 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 22', options: ['mushrooms', 'cabbages', 'peas', 'plums'], answer: 1 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 23', options: ['lettuces', 'fishes', 'oranges', 'bananas'], answer: 3 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 24', options: ['lips', 'ears', 'eyes', 'toes'], answer: 0 },
+                    { tag: 'Ngữ âm', q: 'Find the word which has a different sound in the part underlined: 25', options: ['plays', 'says', 'days', 'stays'], answer: 1 },
+                    // II. Grammar & Vocabulary (58 câu)
+                    { tag: 'Ngữ pháp', q: 'There is ___ apple in ___ fridge.', options: ['a / a', 'a / the', 'an / a', 'an / the'], answer: 3 },
+                    { tag: 'Từ vựng', q: "I'm doing a Math problem. Can I borrow your ___?", options: ['atlas', 'calculator', 'poem', 'project'], answer: 1 },
+                    { tag: 'Ngữ pháp', q: 'What ___ your crazy house look like? - It looks like a tree.', options: ['is', 'are', 'do', 'does'], answer: 3 },
+                    { tag: 'Ngữ pháp', q: 'There ___ many kinds of fruits in this shop.', options: ["haven't", "hasn't", "isn't", "aren't"], answer: 3 },
+                    { tag: 'Từ vựng', q: 'My classmate Winnie is so ___. She talks so much.', options: ['shy', 'talkative', 'confident', 'caring'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'The story which Tonny is telling us is so ___.', options: ['scare', 'scared', 'scaring', 'scary'], answer: 3 },
+                    { tag: 'Từ vựng', q: 'Many students study and live in a(n) ___ school. They only go home at weekends.', options: ['international', 'boarding', 'national', 'grammar'], answer: 1 },
+                    { tag: 'Ngữ pháp', q: 'Would you like ___ a movie with us?', options: ['to see', 'see', 'seeing', 'seen'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'The garden is ___ the left ___ my house.', options: ['in / with', 'on / with', 'on / of', 'in / of'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: '___ languages do you speak? - English and French.', options: ['How many', 'How much', 'Why', 'What'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'What is there ___ our neighborhood?', options: ['in', 'on', 'at', 'from'], answer: 0 },
+                    { tag: 'Từ vựng', q: 'My friends want to study in an ___ school because they want to learn English with English speaking teachers there.', options: ['national', 'international', 'creative', 'boarding'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'They are healthy. They do ___ everyday.', options: ['football', 'physics', 'judo', 'breakfast'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: '___ Lan often ___ homework after school?', options: ['Does / do', 'Is / do', 'Does / doing', 'Is / does'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'Hanh is usually early ___ school because she gets up early.', options: ['on', 'for', 'at', 'to'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'Can you ___ the biscuits for me, please?', options: ['play', 'pass', 'do', 'have'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'The area is ___ with smoke from factories.', options: ['exciting', 'difficult', 'clean', 'polluted'], answer: 3 },
+                    { tag: 'Từ vựng', q: 'I get lost. I need a ___.', options: ['compass', 'plaster', 'walking boots', 'painkillers'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'We must ___ our homework before going to class.', options: ['to do', 'do', 'doing', 'did'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'Our teacher never gets angry with us. He is very ___.', options: ['boring', 'sporty', 'creative', 'patient'], answer: 3 },
+                    { tag: 'Từ vựng', q: 'Lan often ___ her bike to visit his hometown.', options: ['drives', 'flies', 'rides', 'goes'], answer: 2 },
+                    { tag: 'Từ vựng', q: 'Can you ___ me the way to the post office?', options: ['say', 'talk', 'tell', 'call'], answer: 2 },
+                    { tag: 'Từ vựng', q: 'He will not get angry if he waits. He is ___.', options: ['creative', 'hard working', 'clever', 'patient'], answer: 3 },
+                    { tag: 'Ngữ pháp', q: 'Tet is coming. We ___ clean and decorate our house.', options: ['should', "shouldn't", "mustn't", 'are'], answer: 0 },
+                    { tag: 'Từ vựng', q: 'I always ___ my grandparents a long life and good health.', options: ['celebrate', 'wish', 'make', 'bring'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'The ___ is the first person to enter your house in the New Year.', options: ['relative', 'first cousin', 'first footer', 'rooster'], answer: 2 },
+                    { tag: 'Từ vựng', q: 'Children should help their parents ___ their house with flowers and pictures.', options: ['make', 'decorate', 'do', 'lay'], answer: 1 },
+                    { tag: 'Từ vựng', q: "New Year's Eve is a night when members of a family often get ___.", options: ['together', 'another', 'other', 'others'], answer: 0 },
+                    { tag: 'Từ vựng', q: '"Do you finish packing?" - "Yes. All my things are in my ___."', options: ['back', 'backpack', 'back pack', 'plaster'], answer: 1 },
+                    { tag: 'Từ vựng', q: '___ is a large thick bag for sleeping in, especially when you are camping.', options: ['A sleeping bag', 'A sleep bag', 'A sleepy bag', 'A bag for sleeping'], answer: 0 },
+                    { tag: 'Từ vựng', q: "We won't cut anything, so these ___ are not necessary.", options: ['walking boots', 'scissors', 'travel items', 'plasters'], answer: 1 },
+                    { tag: 'Từ vựng', q: 'Bring some ___ in case you have a headache or so.', options: ['backpack', 'map', 'compass', 'painkillers'], answer: 3 },
+                    { tag: 'Ngữ pháp', q: 'What is there ___ our neighborhood?', options: ['in', 'on', 'at', 'from'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'Turn left ___ the traffic lights and the restaurant is ___ your right.', options: ['in - on', 'at - in', 'at - on', 'on - in'], answer: 2 },
+                    { tag: 'Từ vựng', q: '___ the second turning on the right and then go straight.', options: ['Cross', 'Get', 'Turn', 'Take'], answer: 3 },
+                    { tag: 'Ngữ pháp', q: 'Your computer is more expensive than ___.', options: ['me', 'my', 'mine', 'of mine'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: "My car isn't very new. Yours is ___.", options: ['newer', 'older', 'the newest', 'less new'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'His mother is older than she ___.', options: ['likes', 'looks like', 'looks', 'is like'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'The winter is coming. It is getting ___.', options: ['colder than', 'the coldest', 'colder and colder', 'coldest'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'He ran ___ than his friend.', options: ['fastest', 'faster', 'fast', 'the fastest'], answer: 1 },
+                    { tag: 'Ngữ pháp', q: '"Could you talk ___? I\'m learning my lessons".', options: ['as quietly', 'so quietly', 'more quietly', 'most quietly'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'It is ___ to talk about a problem than to solve it.', options: ['easier', 'the easier', 'easy', 'easiest'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'February has ___ days than January.', options: ['many', 'more', 'fewer', 'less'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'I think joining in geography club is ___ going out at noon.', options: ['more exciting than', 'the more exciting', 'more exciting', 'exciting more'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'You ___ go when the traffic light is red.', options: ["shouldn't", "mustn't", 'should', 'must'], answer: 1 },
+                    { tag: 'Ngữ pháp', q: 'Could you share us ___ olive oil? We ran out of it.', options: ['an', 'a little', 'a few', 'any'], answer: 1 },
+                    { tag: 'Ngữ pháp', q: 'You ___ park your vehicle in this area. You ___ drive to the parking lots.', options: ["mustn't - mustn't", 'must - must', "mustn't - must", "must - mustn't"], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'Student tour guides ___ visitors on ___ one-hour tour of the campus.', options: ['take - a', 'are - an', 'help - some', 'have - 0'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'You ___ wash your hands before meals, and you ___ wear warm clothes when it is cold.', options: ["mustn't - must", 'must - must', "must - mustn't", "mustn't - mustn't"], answer: 1 },
+                    { tag: 'Ngữ pháp', q: 'There is ___ sand on the beach, so we can build ___ sandcastles.', options: ['many - much', 'a few - many', 'much - many', 'a little - much'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'The weather in Ho Chi Minh City is ___ that in Da Lat City.', options: ['hotter than', 'hotter', 'hot than', 'more hot'], answer: 0 },
+                    { tag: 'Ngữ pháp', q: 'Everyone ___ wear a face mask in public areas during the Covid-19 pandemic.', options: ["shouldn't", 'should', "mustn't", 'must'], answer: 3 },
+                    { tag: 'Ngữ pháp', q: "There aren't ___ new clothes in the wardrobe.", options: ['some', 'any', 'a', 'an'], answer: 1 },
+                    { tag: 'Ngữ pháp', q: 'An ocean is commonly much ___ a lake.', options: ['larger', 'the larger', 'larger than', 'more than large'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'You ___ tell lies or say bad things.', options: ['should', "mustn't", 'must', "shouldn't"], answer: 3 },
+                    { tag: 'Ngữ pháp', q: 'I need to calculate how ___ time the assignment will take.', options: ['a few', 'a little', 'much', 'many'], answer: 2 },
+                    { tag: 'Ngữ pháp', q: 'Which cave is ___, Phong Nha or Son Doong?', options: ['more greater', 'greater than', 'great more', 'greater'], answer: 3 },
+                    { tag: 'Ngữ pháp', q: 'An average person ___ drink two litres of water daily.', options: ["shouldn't", 'should', 'must', "mustn't"], answer: 1 },
+                    // III. Reading (10 câu)
+                    { tag: 'Đọc hiểu', q: 'Nha Trang is considered as one of the most beautiful tourist hubs in Vietnam because ___.', options: ['it has several resorts such as Vinpearl, Diamond Bay and Ana Mandara', 'it has beautiful coastal villages with mild temperature all year round', 'it has beautiful beaches and clear ocean water with mild temperature all year round', 'The Vinpearl Cable Car links the mainland to the five-star resort on Hon Tre Island'], answer: 2 },
+                    { tag: 'Đọc hiểu', q: 'According to the text, Diamond Bay is the name of a/an ___.', options: ['resort', 'cable car', 'beach', 'island'], answer: 0 },
+                    { tag: 'Đọc hiểu', q: 'The Pacific Coast Highway of Vietnam referred to ___ in Nha Trang.', options: ['the city', 'the islands', 'Tran Phu Street', 'Vinpearl Group'], answer: 2 },
+                    { tag: 'Đọc hiểu', q: 'The word "major" in the passage about Hon Tre Island is closest in meaning to ___.', options: ['modern', 'expensive', 'beautiful', 'main'], answer: 3 },
+                    { tag: 'Đọc hiểu', q: 'According to the Nha Trang text, which of the following statements is NOT TRUE?', options: ['The Hon Tre island (Bamboo island) is not on the mainland of Nha Trang.', 'Hon Tre island is one of the most important tourist hubs of Vietnam.', 'Tourists can go to Hon Tre island from the mainland of Nha Trang by cable car.', 'Tran Phu street is possibly the most beautiful street of Nha Trang.'], answer: 1 },
+                    { tag: 'Đọc hiểu', q: 'Last February, I travelled to Viet Nam (1) ___ my parents to celebrate Tet holiday.', options: ['by', 'with', 'beside', 'after'], answer: 1 },
+                    { tag: 'Đọc hiểu', q: 'She (2) ___ me a lot about Vietnamese culture, about things I should and shouldn\'t do on Tet holiday.', options: ['teaches', 'taught', 'is teaching', 'has taught'], answer: 1 },
+                    { tag: 'Đọc hiểu', q: 'Children should (3) ___ adults with a "Happy New Year" and best wishes.', options: ['say', 'learn', 'greet', 'write'], answer: 2 },
+                    { tag: 'Đọc hiểu', q: '(4) ___ up at people\'s houses uninvited on the first day of Tet is considered rude.', options: ['Show', 'To show', 'Showed', 'Showing'], answer: 3 },
+                    { tag: 'Đọc hiểu', q: 'Luckily, I don\'t have any friends in Viet Nam (5) ___ that won\'t be a problem.', options: ['so', 'but', 'or', 'since'], answer: 0 },
+                    // VI. Signs & Notices (6 câu)
+                    { tag: 'Biển báo', q: 'What does the sign "Please Keep Off The Grass" say?', options: ['You can walk on the grass and play games there.', 'The grass should be kept clean and free of trash.', 'You should not walk on the grass to help keep it healthy.', 'The grass is for sitting and relaxing only.'], answer: 2 },
+                    { tag: 'Biển báo', q: 'What does the "NO SMOKING" sign say?', options: ['You can smoke anywhere, including in this area.', 'Smoking is only allowed in specific areas that are marked for it.', 'Smoking is not allowed at all in this area to keep it clean and safe.', 'Smoking is encouraged and welcome in this area.'], answer: 2 },
+                    { tag: 'Biển báo', q: 'What does the sign "WARNING! NO PARKING - PRIVATE PROPERTY" say?', options: ['You can park your car in any place here without rules.', 'Do not park your car here; it is not allowed.', 'Only customers can park in this area.', 'You can park your car in any spot you like.'], answer: 1 },
+                    { tag: 'Biển báo', q: 'What does a triangular sign showing a person walking on stripes say?', options: ['School ahead.', 'Road works ahead.', 'Pedestrian crossing ahead.', 'Traffic light ahead.'], answer: 2 },
+                    { tag: 'Biển báo', q: 'What does the notice "BOOKSHOP - CLOSED AFTERNOONS" say?', options: ['The bookshop is closed all day.', 'The bookshop is open in the morning.', 'The bookshop is open in the afternoon.', 'The bookshop is closed in the morning.'], answer: 1 },
+                    { tag: 'Biển báo', q: 'What is the meaning of "Remember to switch off the lights when you leave."?', options: ['Keep the lights on until someone tells you otherwise.', 'Leave the lights on for safety.', 'Only switch off the lights at night.', 'Turn off the lights before you go.'], answer: 3 }
+                ]
+            },
+            math: {
+                name: 'Toán 6',
+                badgeClass: 'bg-emerald-100 text-emerald-800',
+                questions: [
+                    // I. Trắc nghiệm (30 câu)
+                    { tag: 'Số học', q: 'Ba số nào sau đây là ba số tự nhiên liên tiếp tăng dần:', options: ['b-2; b; b+2 (b ∈ N)', 'b; b+1; b+2 (b ∈ N)', '2b; 3b; 4b (b ∈ N)', 'b+1; b; b-1 (b ∈ N)'], answer: 1 },
+                    { tag: 'Số học', q: 'Kết quả của phép tính 57.18 - 57.17 (theo đề cương 57-18-57.13 xét dạng chuẩn 57·18 - 57·17) hoặc chọn giá trị bằng 57:', options: ['5', '58', '57', '56'], answer: 2 },
+                    { tag: 'Số học', q: 'Biết (x - 3)² = 9. Vậy giá trị của x là:', options: ['x = 0 hoặc x = 6', 'x = 3', 'x = 7', 'x = 3 và x = 7'], answer: 0 },
+                    { tag: 'Số học', q: 'Cho số M = 16*0. Chữ số thích hợp để M chia hết cho 3, 5, 9 là:', options: ['2', '8', '4', '5'], answer: 0 },
+                    { tag: 'Số học', q: 'Nếu a ⋮ 5 và b ⋮ 5 (a > b) thì:', options: ['(a + b) ⋮ 5', '(a - b) ⋮ 5', '5 ∈ BC(a, b)', 'Cả A và B đều đúng'], answer: 3 },
+                    { tag: 'Số học', q: 'Nếu a ⋮ m và b ⋮ m và m ∈ N* thì:', options: ['m là bội chung của a và b', 'm là ước chung của a và b', 'm = ƯCLN(a; b)', 'm = BCNN(a; b)'], answer: 1 },
+                    { tag: 'Số học', q: 'm là số tự nhiên nhỏ nhất khác 0 mà m đều chia hết cho cả a và b thì:', options: ['m ∈ BC(a; b)', 'm ∈ ƯC(a; b)', 'm = ƯCLN(a; b)', 'm = BCNN(a; b)'], answer: 3 },
+                    { tag: 'Số học', q: 'Trong các tập hợp sau, tập hợp nào có các phần tử đều là số nguyên tố?', options: ['{1; 3; 5; 7; 11}', '{3; 5; 7; 11; 29}', '{3; 5; 7; 11; 111}', '{0; 3; 5; 7; 13}'], answer: 1 },
+                    { tag: 'Số học', q: 'Tìm ƯCLN(16; 32; 112)?', numericAnswer: 16, step: 4 },
+                    { tag: 'Số học', q: 'Cho a = 2³; b = 3²·5²; c = 2·5. Khi đó ƯCLN(a, b, c) là:', options: ['2³·3·5', '1', '2³·3²·5²', '30'], answer: 1 },
+                    { tag: 'Số học', q: 'BCNN(40; 28; 140) là:', numericAnswer: 280, step: 140 },
+                    { tag: 'Số nguyên', q: 'Trong các tập hợp sau, tập hợp nào có các phần tử được xếp theo thứ tự tăng dần:', options: ['{2; -17; 5; 1; -2; 0}', '{-2; -17; 0; 1; 2; 5}', '{-17; -2; 0; 1; 2; 5}', '{0; 1; 2; 5; -17}'], answer: 2 },
+                    { tag: 'Số nguyên', q: 'Tập hợp các số nguyên kí hiệu là:', options: ['N', 'N*', 'Z', 'Q'], answer: 2 },
+                    { tag: 'Số nguyên', q: 'Tổng các số nguyên x thỏa mãn -10 < x ≤ 13 là:', numericAnswer: 36, step: 1 },
+                    { tag: 'Số nguyên', q: 'Khi bỏ dấu ngoặc trong biểu thức 2009 - (5 - 9 + 2008) ta được:', options: ['2009 + 5 - 9 - 2008', '2009 - 5 - 9 + 2008', '2009 - 5 + 9 - 2008', '2009 - 5 + 9 + 2008'], answer: 2 },
+                    { tag: 'Số nguyên', q: 'Tính: (-52) + 70 kết quả là:', numericAnswer: 18, step: 18 },
+                    { tag: 'Số nguyên', q: 'Tính: (-8).(-25) kết quả là:', numericAnswer: 200, step: 50 },
+                    { tag: 'Số nguyên', q: 'Số đối của (-18) là:', numericAnswer: 18, step: 18 },
+                    { tag: 'Số nguyên', q: 'Tập hợp các số nguyên gồm:', options: ['các số nguyên âm, số 0 và các số nguyên dương.', 'số 0 và các số nguyên âm.', 'các số nguyên âm và các số nguyên dương.', 'số 0 và các số nguyên dương.'], answer: 0 },
+                    { tag: 'Số nguyên', q: 'Trong các phát biểu sau đây phát biểu nào đúng?', options: ['Tổng của hai số nguyên cùng dấu là một số nguyên âm.', 'Tổng của hai số nguyên âm là một số nguyên âm.', 'Tổng của hai số nguyên cùng dấu là một số nguyên dương.', 'Tổng của hai số nguyên dương là một số nguyên âm.'], answer: 1 },
+                    { tag: 'Số nguyên', q: 'Giá trị nào dưới đây của x thỏa mãn -6(x + 7) = 96?', numericAnswer: -23, prefix: 'x = ', step: 7 },
+                    { tag: 'Hình học', q: 'Hình vuông có cạnh 5cm thì chu vi và diện tích của nó lần lượt là:', options: ['20cm và 25cm', '20cm và 25cm²', '25cm² và 20cm', '20cm và 10cm²'], answer: 1 },
+                    { tag: 'Hình học', q: 'Hình thoi có độ dài hai đường chéo lần lượt là 10cm và 15cm thì diện tích của nó là:', numericAnswer: 75, unit: ' cm²', step: 25 },
+                    { tag: 'Hình học', q: 'Hình bình hành có độ dài cạnh 10m và chiều cao tương ứng 6m, có diện tích là:', numericAnswer: 60, unit: ' m²', step: 10 },
+                    { tag: 'Hình học', q: 'Hình thang cân có độ dài hai cạnh đáy và chiều cao lần lượt là 40m, 30m và 25m, thì diện tích là:', numericAnswer: 875, unit: ' m²', step: 25 },
+                    { tag: 'Hình học', q: 'Một mảnh vườn hình chữ nhật có diện tích là 3600m², chiều rộng 40m. Chu vi mảnh vườn là:', numericAnswer: 260, unit: ' m', step: 20 },
+                    { tag: 'Hình học', q: 'Hình tam giác đều có mấy trục đối xứng?', numericAnswer: 3, step: 1 },
+                    { tag: 'Hình học', q: 'Cho các chữ cái H, K, M, N, X. Những chữ cái có tâm đối xứng là:', options: ['H, N', 'H, M, X', 'H, N, X', 'N, X'], answer: 2 },
+                    { tag: 'Hình học', q: 'Đoạn thẳng AB có độ dài 4cm. Gọi O là tâm đối xứng của đoạn thẳng AB. Độ dài đoạn OA là:', numericAnswer: 2, unit: ' cm', step: 1 },
+                    { tag: 'Hình học', q: 'Hình nào sau đây có đúng hai trục đối xứng?', options: ['Hình vuông', 'Hình bình hành', 'Hình thoi', 'Hình thang cân'], answer: 2 },
+                    // II. Tự luận chuyển thành trắc nghiệm sinh đáp án nhiễu ngẫu nhiên
+                    { tag: 'Tự luận - Tập hợp', q: 'Liệt kê các phần tử của tập hợp A = {x ∈ N | 10 < x < 16}:', options: ['{11; 12; 13; 14; 15}', '{10; 11; 12; 13; 14; 15}', '{11; 12; 13; 14; 15; 16}', '{10; 12; 14; 16}'], answer: 0 },
+                    { tag: 'Tự luận - Tập hợp', q: 'Liệt kê các phần tử của tập hợp G = {x ∈ N* | x ≤ 4}:', options: ['{1; 2; 3; 4}', '{0; 1; 2; 3; 4}', '{1; 2; 3}', '{0; 1; 2; 3}'], answer: 0 },
+                    { tag: 'Tự luận - Tập hợp', q: 'Tập hợp H = {x ∈ Z | -8 ≤ x ≤ 5; x ⋮ 3} có bao nhiêu phần tử?', numericAnswer: 4, unit: ' phần tử', step: 1 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: (-25) + 15 =', numericAnswer: -10, step: 5 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: 34 + (-11) + (-4) =', numericAnswer: 19, step: 3 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: -29 - 23 =', numericAnswer: -52, step: 6 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: -125 . (-8) . 36 =', numericAnswer: 36000, step: 3600 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: 25 . (-47) . (-4) =', numericAnswer: 4700, step: 470 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: -24 . 63 - 24 . 37 =', numericAnswer: -2400, step: 240 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: 3 . 5² + 15 . 2² - 30 : 2 =', numericAnswer: 120, step: 15 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: 14 + (-9) : 3 + (-14) =', numericAnswer: -3, step: 3 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: 27 . 77 + 24 . 27 - 27 =', numericAnswer: 2700, step: 270 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: (21 - 32) - (-12 + 32) =', numericAnswer: -31, step: 5 },
+                    { tag: 'Tự luận - Tính', q: 'Tính: 136 . 23 + 136 . 17 - 40 . 36 =', numericAnswer: 4000, step: 400 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: 71 - (33 + x) = 26', numericAnswer: 12, prefix: 'x = ', step: 2 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: -7x = -35', numericAnswer: 5, prefix: 'x = ', step: 2 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: -23 + x = -(-25)', numericAnswer: 48, prefix: 'x = ', step: 4 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: 140 : (x - 8) = 7', numericAnswer: 28, prefix: 'x = ', step: 4 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: -400 : (x + 41) = 4', numericAnswer: -141, prefix: 'x = ', step: 10 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: 2x - 49 = 5 . 3²', numericAnswer: 47, prefix: 'x = ', step: 3 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: 2^x . 4 = 128', numericAnswer: 5, prefix: 'x = ', step: 1 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: (67 - x) - (25 + 7) = 25', numericAnswer: 10, prefix: 'x = ', step: 3 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết: (x - 4)² = 25', options: ['x = 9 hoặc x = -1', 'x = 9 hoặc x = 1', 'x = -9 hoặc x = 1', 'x = 5 hoặc x = -5'], answer: 0 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm x ∈ Z biết x - 5 là số nguyên âm lớn nhất:', numericAnswer: 4, prefix: 'x = ', step: 1 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm số tự nhiên x lớn nhất biết: 24 ⋮ x; 36 ⋮ x; 160 ⋮ x', numericAnswer: 4, prefix: 'x = ', step: 2 },
+                    { tag: 'Tự luận - Tìm x', q: 'Tìm số tự nhiên x nhỏ nhất khác 0 biết: x ⋮ 4; x ⋮ 7; x ⋮ 8', numericAnswer: 56, prefix: 'x = ', step: 14 },
+                    { tag: 'Tự luận - Thực tế', q: 'Một đội y tế có 24 bác sỹ và 108 y tá. Có thể chia nhiều nhất thành mấy tổ để số bác sỹ và y tá chia đều cho các tổ?', numericAnswer: 12, unit: ' tổ', step: 2 },
+                    { tag: 'Tự luận - Thực tế', q: 'Cô Lan có 80 quả cam, 36 quả quýt, 104 quả mận. Có thể chia thành nhiều nhất bao nhiêu đĩa đều nhau?', numericAnswer: 4, unit: ' đĩa', step: 2 },
+                    { tag: 'Tự luận - Thực tế', q: 'Lan cứ 8 ngày đến thư viện một lần, Minh cứ 10 ngày một lần. Hỏi sau ít nhất bao nhiêu ngày hai bạn lại cùng đến thư viện?', numericAnswer: 40, unit: ' ngày', step: 10 },
+                    { tag: 'Tự luận - Thực tế', q: 'Số học sinh khối 6 xếp thành 12, 15 hay 18 hàng đều vừa đủ (lớn hơn 400 và nhỏ hơn 600). Số học sinh là:', numericAnswer: 540, unit: ' học sinh', step: 60 },
+                    { tag: 'Tự luận - Thực tế', q: 'Nhà toán học Pi-ta-go sinh năm 582 TCN và mất năm 490 TCN. Tuổi thọ của ông là:', numericAnswer: 92, unit: ' tuổi', step: 2 },
+                    { tag: 'Tự luận - Thực tế', q: 'Một tàu ngầm đang ở độ cao -50m so với mực nước biển, sau đó nổi lên 30m. Độ cao mới là:', numericAnswer: -20, unit: ' m', step: 10 },
+                    { tag: 'Tự luận - Thực tế', q: 'Một chiếc diều bay lên cao 20m, sau đó giảm 6m rồi lại lên 7m. Cuối cùng diều ở độ cao:', numericAnswer: 21, unit: ' m', step: 2 },
+                    { tag: 'Tự luận - Hình học', q: 'Một thửa ruộng hình thang có đáy nhỏ 20m, đáy lớn 26m, chiều cao 18m. Diện tích mảnh ruộng là:', numericAnswer: 414, unit: ' m²', step: 18 }
+                ]
+            },
+            tech: {
+                name: 'Công nghệ 6',
+                badgeClass: 'bg-amber-100 text-amber-800',
+                questions: [
+                    // Phần I. Trắc nghiệm nhiều phương án lựa chọn (35 câu)
+                    { tag: 'Nhà ở', q: 'Nhà ở giúp bảo vệ con người trước các hiện tượng thiên nhiên nào?', options: ['Mưa, nắng', 'Lũ lụt', 'Gió, bão', 'Lũ lụt, gió, bão, mưa, nắng'], answer: 3 },
+                    { tag: 'Nhà ở', q: 'Vật liệu nào sau đây không dùng để xây dựng nhà kiên cố?', options: ['Thép', 'Gạch, đá', 'Xi măng, cát', 'Lá'], answer: 3 },
+                    { tag: 'Nhà thông minh', q: 'Phát biểu nào sau đây là đúng về ngôi nhà thông minh?', options: ['Ngôi nhà thông minh được trang bị nhiều đồ dùng phục vụ việc vui chơi giải trí.', 'Ngôi nhà thông minh được trang bị nhiều đồ dùng đắt tiền.', 'Ngôi nhà thông minh được trang bị hệ thống điều khiển tự động hoặc bán tự động đối với các thiết bị đồ dùng điện trong nhà.', 'Ngôi nhà thông minh được xây dựng bằng những vật liệu đặc biệt.'], answer: 2 },
+                    { tag: 'Nhà thông minh', q: 'Các hệ thống trong ngôi nhà thông minh hoạt động theo nguyên tắc nào sau đây?', options: ['Nhận lệnh → Xử lí → Chấp hành.', 'Nhận lệnh → Chấp hành → Xử lí.', 'Xử lí → Nhận lệnh → Chấp hành.', 'Xử lí → Chấp hành → Nhận lệnh.'], answer: 0 },
+                    { tag: 'Nhà thông minh', q: 'Cảnh báo nào sau đây của thiết bị không phải đặc điểm đảm bảo tính an ninh, an toàn cho ngôi nhà thông minh?', options: ['Có người lạ đột nhập.', 'Quên đóng cửa.', 'Tự động mở kênh truyền hình yêu thích.', 'Cảnh báo nguy cơ cháy nổ.'], answer: 2 },
+                    { tag: 'Thực phẩm', q: 'Nhóm thực phẩm nào cung cấp năng lượng chủ yếu cho mọi hoạt động của cơ thể?', options: ['Nhóm thực phẩm giàu chất đạm.', 'Nhóm thực phẩm giàu chất tinh bột, chất đường.', 'Nhóm thực phẩm giàu chất béo.', 'Nhóm thực phẩm giàu vitamin.'], answer: 1 },
+                    { tag: 'Thực phẩm', q: 'Nhóm thực phẩm nào là thành phần dinh dưỡng để cấu trúc cơ thể và giúp cơ thể phát triển tốt?', options: ['Nhóm thực phẩm giàu chất khoáng.', 'Nhóm thực phẩm giàu chất đạm.', 'Nhóm thực phẩm giàu chất béo.', 'Nhóm thực phẩm giàu vitamin.'], answer: 1 },
+                    { tag: 'Chế biến', q: 'Trong các phương pháp chế biến có sử dụng nhiệt, phương pháp nào có nguy cơ mất an toàn vệ sinh thực phẩm nhất?', options: ['Luộc.', 'Kho.', 'Rán.', 'Nướng.'], answer: 3 },
+                    { tag: 'Chế biến', q: 'Phương pháp chế biến thực phẩm có sử dụng nhiệt nào làm cho một số loại vitamin có thể bị hòa tan trong nước?', options: ['Rán.', 'Nướng.', 'Kho.', 'Luộc.'], answer: 3 },
+                    { tag: 'Chế biến', q: 'Có mấy phương pháp chế biến thực phẩm không sử dụng nhiệt?', options: ['1', '2', '3', '4'], answer: 1 },
+                    { tag: 'Nhà ở', q: 'Tính vùng miền của nhà ở không phụ thuộc vào yếu tố nào sau đây?', options: ['Vị trí địa lí.', 'Khí hậu.', 'Giới tính.', 'Kinh tế.'], answer: 2 },
+                    { tag: 'Nhà ở', q: 'Trong các vật liệu sau, vật liệu nào là vật liệu nhân tạo?', options: ['Đất.', 'Tre.', 'Thép.', 'Gỗ.'], answer: 2 },
+                    { tag: 'Bảo quản', q: 'Thực phẩm nào sau đây không nên bảo quản trong ngăn lạnh quá 24 giờ?', options: ['Trái cây.', 'Các loại rau.', 'Các loại củ.', 'Thịt, cá.'], answer: 1 },
+                    { tag: 'Chế biến', q: 'Phương pháp chế biến thực phẩm nào làm chín thực phẩm trong chất béo ở nhiệt độ cao?', options: ['Luộc.', 'Rán.', 'Nướng.', 'Kho.'], answer: 1 },
+                    { tag: 'Trang phục', q: 'Có mấy cách phân loại trang phục?', options: ['1', '2', '3', '4'], answer: 3 },
+                    { tag: 'Trang phục', q: 'Theo giới tính, người ta chia trang phục làm mấy loại?', options: ['4', '3', '2', '1'], answer: 2 },
+                    { tag: 'Thực phẩm', q: 'Thế nào là bữa ăn hợp lý?', options: ['Có sự kết hợp đa dạng các loại thực phẩm cần thiết, theo tỉ lệ thích hợp để cung cấp vừa đủ cho nhu cầu của cơ thể về năng lượng và chất dinh dưỡng.', 'Có sự phối hợp đa dạng các loại thực phẩm cần thiết, tạo ra nhiều món ăn hấp dẫn, cung cấp đủ nhu cầu của cơ thể về năng lượng và dinh dưỡng.', 'Chỉ tập trung vào một loại thực phẩm mà người dùng yêu thích.', 'Có nhiều món ăn được tạo ra từ các loại thực phẩm, không chú trọng nhu cầu dinh dưỡng và năng lượng cơ thể.'], answer: 0 },
+                    { tag: 'Bảo quản', q: 'Phương pháp nào sau đây là phương pháp bảo quản thực phẩm?', options: ['Làm lạnh và đông lạnh.', 'Luộc và trộn hỗn hợp.', 'Làm chín thực phẩm.', 'Nướng và muối chua.'], answer: 0 },
+                    { tag: 'Chế biến', q: 'Chế biến thực phẩm có sử dụng nhiệt bao gồm:', options: ['rang, nướng, trộn hỗn hợp.', 'xào và muối chua.', 'luộc, kho, rán, nướng.', 'rán và trộn dầu giấm.'], answer: 2 },
+                    { tag: 'Thực phẩm', q: 'Muốn cơ thể phát triển một cách cân đối, khỏe mạnh chúng ta cần:', options: ['ăn thật no.', 'ăn nhiều bữa, ăn đủ chất dinh dưỡng.', 'ăn đúng bữa, ăn đúng cách, đảm bảo vệ sinh an toàn thực phẩm.', 'ăn nhiều thức ăn giàu chất đạm.'], answer: 2 },
+                    { tag: 'Thực phẩm', q: 'Các thực phẩm nào sau đây thuộc nhóm thực phẩm giàu chất đạm?', options: ['Gạo, đậu xanh, ngô, khoai.', 'Thịt, trứng, sữa.', 'Bắp cải, cà rốt, táo, cam.', 'Bơ, mỡ, dầu đậu nành.'], answer: 1 },
+                    { tag: 'Thực phẩm', q: 'Nhóm thực phẩm nào giúp cho sự phát triển của xương, hoạt động cơ bắp, cấu tạo hồng cầu?', options: ['Nhóm thực phẩm giàu chất béo.', 'Nhóm thực phẩm giàu vitamin.', 'Nhóm thực phẩm giàu chất đạm.', 'Nhóm thực phẩm giàu chất khoáng.'], answer: 3 },
+                    { tag: 'Thực phẩm', q: 'Chất dinh dưỡng nào trong thực phẩm dễ bị hao tổn nhiều trong quá trình chế biến?', options: ['Chất béo.', 'Tinh bột.', 'Vitamin.', 'Chất đạm.'], answer: 2 },
+                    { tag: 'Bảo quản', q: 'Đối với phương pháp đông lạnh, thực phẩm được bảo quản ở nhiệt độ nào?', options: ['– 1°C.', 'Trên 7°C.', 'Từ 1°C đến 7°C.', 'Dưới 0°C.'], answer: 3 },
+                    { tag: 'Chế biến', q: 'Món ăn sau phương pháp chế biến nào có ưu điểm là có độ giòn, độ ngậy?', options: ['Luộc.', 'Kho.', 'Nướng.', 'Rán.'], answer: 3 },
+                    { tag: 'Bảo quản', q: 'Đối với phương pháp làm lạnh, thực phẩm được bảo quản ở nhiệt độ nào?', options: ['– 1°C.', 'Trên 7°C.', 'Từ 1°C đến 7°C.', 'Dưới 0°C.'], answer: 2 },
+                    { tag: 'Nhà ở', q: 'Để kết dính các viên gạch với nhau, người ta sử dụng hỗn hợp:', options: ['vữa xi măng - cát.', 'vữa xi măng - thép.', 'vữa xi măng - sắt.', 'vữa xi măng - đồng.'], answer: 0 },
+                    { tag: 'Thực phẩm', q: 'Nhóm thực phẩm nào cung cấp năng lượng cho cơ thể, tích trữ dưới da ở dạng lớp mỡ để bảo vệ cơ thể và giúp chuyển hóa một số loại vitamin?', options: ['Nhóm thực phẩm giàu chất khoáng.', 'Nhóm thực phẩm giàu chất đạm.', 'Nhóm thực phẩm giàu chất béo.', 'Nhóm thực phẩm giàu vitamin.'], answer: 2 },
+                    { tag: 'Bảo quản', q: 'Phương pháp sử dụng nhiệt độ thấp để ngăn ngừa, làm chậm sự phát triển của vi khuẩn là phương pháp bảo quản nào?', options: ['Ướp đá.', 'Làm khô.', 'Ngâm đường.', 'Hút chân không.'], answer: 0 },
+                    { tag: 'Nhà thông minh', q: 'Các thiết bị trong ngôi nhà thông minh được điều khiển từ xa bởi các thiết bị như:', options: ['điện thoại đời cũ, máy tính bảng có kết nối internet.', 'điện thoại, máy tính bảng không có kết nối internet.', 'điều khiển, máy tính không có kết nối internet.', 'điện thoại thông minh, máy tính bảng có kết nối internet.'], answer: 3 },
+                    { tag: 'Bảo quản', q: 'Bảo quản thực phẩm có vai trò gì?', options: ['Làm chậm quá trình thực phẩm bị hư hỏng.', 'Đảm bảo chất lượng và chất dinh dưỡng của thực phẩm trong thời gian dài.', 'Làm chậm quá trình thực phẩm bị hư hỏng, kéo dài thời gian sử dụng mà vẫn được đảm bảo chất lượng và chất dinh dưỡng của thực phẩm.', 'Ngăn chặn việc thực phẩm bị hư hỏng.'], answer: 2 },
+                    { tag: 'Chế biến', q: 'Chế biến thực phẩm có vai trò gì?', options: ['Xử lí thực phẩm để tạo ra các món ăn.', 'Xử lí thực phẩm để bảo quản thực phẩm.', 'Tạo ra các món ăn đầy đủ chất dinh dưỡng và hấp dẫn.', 'Xử lí thực phẩm để tạo ra món ăn đầy đủ chất dinh dưỡng, đa dạng và hấp dẫn.'], answer: 3 },
+                    { tag: 'Bảo quản', q: 'Phương pháp nào sau đây là phương pháp bảo quản thực phẩm?', options: ['Làm khô.', 'Luộc và trộn hỗn hợp.', 'Làm chín thực phẩm.', 'Nướng và muối chua.'], answer: 0 },
+                    { tag: 'Nhà ở', q: 'Quy trình xây dựng nhà ở gồm:', options: ['Thi công → Chuẩn bị → Hoàn thiện.', 'Thiết kế → Thi công thô → Hoàn thiện.', 'Hoàn thiện → Thi công → Chuẩn bị.', 'Thi công → Hoàn thiện → Chuẩn bị.'], answer: 1 },
+                    { tag: 'Nhà ở', q: 'Kiểu nhà liên kế, nhà chung cư, nhà biệt thự... là các kiến trúc nhà ở phổ biến ở khu vực nào?', options: ['Thành thị.', 'Nông thôn.', 'Vùng núi.', 'Vùng sông nước.'], answer: 0 },
+                    // Phần II. Đúng / Sai (16 nhận định)
+                    { tag: 'Đúng/Sai', q: 'Ngôi nhà thông minh có thể tự động điều chỉnh ánh sáng theo thời gian trong ngày.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Ngôi nhà thông minh cho phép điều khiển các thiết bị bằng điện thoại hoặc máy tính.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Cửa ra vào trong nhà thông minh chỉ có thể mở bằng chìa cơ học truyền thống.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Ngôi nhà thông minh luôn yêu cầu sự hiện diện liên tục của con người để hoạt động.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Chất xơ giúp cơ thể tiêu hóa tốt hơn nhưng không cung cấp năng lượng.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Khoáng chất là chất cần thiết để hình thành xương và răng.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Ăn nhiều chất béo bão hòa không làm tăng nguy cơ mắc bệnh tim mạch.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Chất đạm giúp cơ thể phát triển và thay thế các tế bào bị hao mòn.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Ăn sáng đầy đủ mỗi ngày giúp cơ thể có năng lượng để học tập và làm việc hiệu quả.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Chỉ ăn khi cảm thấy đói, không cần theo bữa cố định, vẫn tốt cho sức khỏe.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Uống nước đều đặn trong ngày giúp cơ thể duy trì cân bằng nước và tăng cường trao đổi chất.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Ăn nhiều đồ ngọt, nước ngọt có ga không ảnh hưởng đến sức khoẻ.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Bảo quản thực phẩm hợp lý giúp giảm nguy cơ ngộ độc thực phẩm và duy trì chất dinh dưỡng.', options: ['Đúng', 'Sai'], answer: 0 },
+                    { tag: 'Đúng/Sai', q: 'Trái cây chín như chuối, xoài nên cho ngay vào tủ lạnh để giữ lâu mà không thay đổi mùi vị.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Thực phẩm đã nấu chín không cần bọc kín, để hở trong tủ lạnh vẫn an toàn.', options: ['Đúng', 'Sai'], answer: 1 },
+                    { tag: 'Đúng/Sai', q: 'Để đồ hộp chưa mở gần bếp hoặc nơi nóng vẫn đảm bảo an toàn.', options: ['Đúng', 'Sai'], answer: 1 }
+                ]
+            }
+        };
+
+        // ============================================================
+        // 2. BIẾN TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+        // ============================================================
+        const STORAGE_KEYS = {
+            studentName: 'on_tap_6a1_student_name',
+            history: 'on_tap_6a1_quiz_history',
+            inProgress: 'on_tap_6a1_in_progress'
+        };
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        const SUBJECT_ORDER = ['math', 'eng', 'tech', 'lsdl'];
+        let activeSubjectKey = 'math';
+        let selectedQuizSize = 15;
+        let currentQuestions = [];
+        let userAnswers = {};
+        let isSubmitted = false;
+        let studentName = '';
+        let quizHistory = [];
+        let modalConfirmAction = null;
+        let modalCancelAction = null;
+
+        function loadSavedData() {
+            try {
+                studentName = localStorage.getItem(STORAGE_KEYS.studentName) || '';
+                const rawHistory = localStorage.getItem(STORAGE_KEYS.history);
+                quizHistory = rawHistory ? JSON.parse(rawHistory) : [];
+                if (!Array.isArray(quizHistory)) quizHistory = [];
+            } catch (e) {
+                studentName = '';
+                quizHistory = [];
+            }
+        }
+
+        function saveStudentName(name) {
+            studentName = name.trim();
+            try {
+                localStorage.setItem(STORAGE_KEYS.studentName, studentName);
+            } catch (e) {
+                // Bỏ qua nếu trình duyệt chặn localStorage
+            }
+            const statusEl = document.getElementById('studentSavedStatus');
+            if (statusEl) {
+                statusEl.classList.remove('hidden');
+                clearTimeout(window._savedNameTimer);
+                window._savedNameTimer = setTimeout(function () {
+                    statusEl.classList.add('hidden');
+                }, 1500);
+            }
+        }
+
+        function saveHistory() {
+            try {
+                localStorage.setItem(STORAGE_KEYS.history, JSON.stringify(quizHistory));
+            } catch (e) {
+                // Bỏ qua nếu vượt quá dung lượng
+            }
+            renderHistoryStats();
+            renderHistoryList();
+        }
+
+        function saveInProgress() {
+            try {
+                const payload = {
+                    activeSubjectKey: activeSubjectKey,
+                    selectedQuizSize: selectedQuizSize,
+                    currentQuestions: currentQuestions,
+                    userAnswers: userAnswers,
+                    isSubmitted: isSubmitted,
+                    updatedAt: Date.now()
+                };
+                localStorage.setItem(STORAGE_KEYS.inProgress, JSON.stringify(payload));
+            } catch (e) {
+                // Bỏ qua nếu lỗi lưu trữ
+            }
+        }
+
+        function clearInProgress() {
+            try {
+                localStorage.removeItem(STORAGE_KEYS.inProgress);
+            } catch (e) {
+                // Bỏ qua
+            }
+        }
+
+        function formatDateTime(isoOrTs) {
+            const d = new Date(isoOrTs);
+            const pad = function (n) { return String(n).padStart(2, '0'); };
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function renderHistoryStats() {
+            const total = quizHistory.length;
+            const badge = document.getElementById('historyCountBadge');
+            const statTotal = document.getElementById('statTotalAttempts');
+            const statAvg = document.getElementById('statAvgScore');
+
+            if (badge) badge.textContent = String(total);
+            if (statTotal) statTotal.textContent = String(total);
+            if (statAvg) {
+                if (total === 0) {
+                    statAvg.textContent = '--';
+                } else {
+                    const sum = quizHistory.reduce(function (acc, item) {
+                        return acc + parseFloat(item.score || 0);
+                    }, 0);
+                    statAvg.textContent = (sum / total).toFixed(2);
+                }
+            }
+        }
+
+        function renderHistoryList() {
+            const listEl = document.getElementById('historyList');
+            if (!listEl) return;
+
+            if (quizHistory.length === 0) {
+                listEl.innerHTML = '<div class="text-center text-sm text-slate-500 py-8">Chưa có lịch sử làm bài nào. Hãy hoàn thành một bài kiểm tra để lưu điểm nhé!</div>';
+                return;
+            }
+
+            listEl.innerHTML = '';
+            quizHistory.forEach(function (entry, idx) {
+                const scoreNum = parseFloat(entry.score);
+                const scoreColor = scoreNum >= 8
+                    ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                    : scoreNum >= 5
+                        ? 'bg-amber-100 text-amber-800 border-amber-200'
+                        : 'bg-rose-100 text-rose-800 border-rose-200';
+
+                const row = document.createElement('div');
+                row.className = 'flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-200';
+                row.innerHTML = `
+                    <div class="space-y-0.5">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="text-xs font-extrabold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded-md">${entry.subjectName}</span>
+                            <span class="text-sm font-bold text-slate-800">${entry.studentName || 'Học sinh chưa khai tên'}</span>
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            Lần ${quizHistory.length - idx} • ${formatDateTime(entry.date)} • Đúng ${entry.correct}/${entry.total} câu
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 self-start sm:self-center">
+                        <span class="text-base font-extrabold px-3 py-1 rounded-xl border ${scoreColor}">${entry.score} điểm</span>
+                        ${entry.questions && entry.questions.length > 0 ? `<button type="button" data-review-idx="${idx}" class="btn-review-history text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg transition cursor-pointer">Xem lại</button>` : ''}
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+
+            listEl.querySelectorAll('.btn-review-history').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const entryIdx = parseInt(btn.getAttribute('data-review-idx'), 10);
+                    viewHistoryEntry(entryIdx);
+                });
+            });
+        }
+
+        function viewHistoryEntry(entryIdx) {
+            const entry = quizHistory[entryIdx];
+            if (!entry || !Array.isArray(entry.questions) || entry.questions.length === 0) return;
+
+            activeSubjectKey = entry.subjectKey || 'math';
+            currentQuestions = entry.questions;
+            userAnswers = entry.userAnswers || {};
+            isSubmitted = true;
+
+            const subject = SUBJECTS[activeSubjectKey] || { name: entry.subjectName, badgeClass: 'bg-indigo-100 text-indigo-800', questions: [] };
+            const badge = document.getElementById('currentSubjectBadge');
+            badge.textContent = subject.name;
+            badge.className = `text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${subject.badgeClass}`;
+            document.getElementById('currentBankInfo').textContent = `Ngân hàng ${subject.questions.length} câu`;
+
+            document.getElementById('resultSubjectName').textContent = entry.subjectName;
+            document.getElementById('resultScore').textContent = entry.score;
+            document.getElementById('resultCorrectCount').textContent = `${entry.correct}/${entry.total}`;
+            document.getElementById('resultComment').textContent = `Đang xem lại lượt làm bài lúc ${formatDateTime(entry.date)}.`;
+            const studentLine = document.getElementById('resultStudentLine');
+            if (studentLine) {
+                studentLine.textContent = `Học sinh: ${entry.studentName || 'Học sinh chưa khai tên'} • Bản lưu lịch sử`;
+            }
+
+            document.getElementById('historySection').classList.add('hidden');
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('submitBar').classList.add('hidden');
+
+            renderTabs();
+            renderNavGrid();
+            renderQuestions();
+            updateProgress();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        // ============================================================
+        // 3. HÀM TIỆN ÍCH & SINH ĐÁP ÁN NHIỄU
+        // ============================================================
+        function shuffleArray(arr) {
+            const copy = arr.slice();
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                const temp = copy[i];
+                copy[i] = copy[j];
+                copy[j] = temp;
+            }
+            return copy;
+        }
+
+        function generateDistractors(item) {
+            const correct = item.numericAnswer;
+            const unit = item.unit || '';
+            const prefix = item.prefix || '';
+            const step = item.step || Math.max(1, Math.round(Math.abs(correct) * 0.1) || 2);
+            const isDec = Boolean(item.allowDecimal);
+
+            const candidates = new Set();
+            const offsets = [-3, -2, -1, 1, 2, 3, -4, 4, 5, -5];
+            let safety = 0;
+
+            while (candidates.size < 3 && safety < 50) {
+                safety++;
+                const off = offsets[Math.floor(Math.random() * offsets.length)];
+                let val = correct + off * step;
+                if (isDec) {
+                    val = Math.round(val * 10) / 10;
+                } else {
+                    val = Math.round(val);
+                }
+                if (val !== correct) {
+                    candidates.add(val);
+                }
+            }
+
+            // Đảm bảo luôn đủ 3 đáp án sai khác nhau
+            let fallbackStep = step;
+            while (candidates.size < 3) {
+                const val = isDec ? Math.round((correct + fallbackStep) * 10) / 10 : Math.round(correct + fallbackStep);
+                if (val !== correct) candidates.add(val);
+                fallbackStep += step;
+            }
+
+            const formatVal = function (v) {
+                const str = isDec ? String(v).replace('.', ',') : String(v);
+                return `${prefix}${str}${unit}`;
+            };
+
+            const rawChoices = [
+                { text: formatVal(correct), isCorrect: true },
+                ...Array.from(candidates).slice(0, 3).map(function (v) {
+                    return { text: formatVal(v), isCorrect: false };
+                })
+            ];
+
+            const shuffled = shuffleArray(rawChoices);
+            return {
+                tag: item.tag,
+                q: item.q,
+                options: shuffled.map(function (c) { return c.text; }),
+                answer: shuffled.findIndex(function (c) { return c.isCorrect; })
+            };
+        }
+
+        function prepareQuestion(item) {
+            // Nếu là câu tự luận có numericAnswer thì sinh ngẫu nhiên 3 đáp án nhiễu
+            if (typeof item.numericAnswer === 'number') {
+                return generateDistractors(item);
+            }
+            // Nếu có options cố định thì xáo trộn thứ tự các lựa chọn A, B, C, D
+            const indexed = item.options.map(function (text, idx) {
+                return { text: text, isCorrect: idx === item.answer };
+            });
+            const shuffled = shuffleArray(indexed);
+            return {
+                tag: item.tag,
+                q: item.q,
+                options: shuffled.map(function (c) { return c.text; }),
+                answer: shuffled.findIndex(function (c) { return c.isCorrect; })
+            };
+        }
+
+        function getEffectiveQuizSize() {
+            const total = SUBJECTS[activeSubjectKey].questions.length;
+            if (selectedQuizSize === 'all') return total;
+            return Math.min(selectedQuizSize, total);
+        }
+
+        function showModal(title, message, onConfirm, confirmLabel, onCancel) {
+            const modal = document.getElementById('customModal');
+            document.getElementById('modalTitle').textContent = title;
+            document.getElementById('modalMessage').textContent = message;
+            document.getElementById('modalConfirmBtn').textContent = confirmLabel || 'Đồng ý';
+            modalConfirmAction = onConfirm || null;
+            modalCancelAction = onCancel || null;
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal(runCancelCallback) {
+            const modal = document.getElementById('customModal');
+            modal.classList.add('hidden');
+            const cb = modalCancelAction;
+            modalConfirmAction = null;
+            modalCancelAction = null;
+            if (runCancelCallback && typeof cb === 'function') {
+                cb();
+            }
+        }
+
+        // ============================================================
+        // 4. RENDER GIAO DIỆN
+        // ============================================================
+        function renderTabs() {
+            const container = document.getElementById('subjectTabs');
+            if (!container) return;
+            container.innerHTML = '';
+
+            SUBJECT_ORDER.forEach(function (key) {
+                const subject = SUBJECTS[key];
+                const isActive = key === activeSubjectKey;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isActive
+                    ? 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white text-indigo-700 shadow-md transition'
+                    : 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white/15 text-white hover:bg-white/25 border border-white/20 transition';
+
+                btn.innerHTML = `
+                    <span>${subject.name}</span>
+                    <span class="${isActive ? 'bg-indigo-100 text-indigo-700' : 'bg-white/20 text-white'} text-[11px] font-bold px-2 py-0.5 rounded-full">
+                        ${subject.questions.length}
+                    </span>
+                `;
+                btn.addEventListener('click', function () {
+                    handleSwitchSubject(key);
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function renderNavGrid() {
+            const grid = document.getElementById('navGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            currentQuestions.forEach(function (item, idx) {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.textContent = String(idx + 1);
+                btn.id = 'nav-btn-' + idx;
+
+                let colorClass = 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200';
+                if (isSubmitted) {
+                    const userChoice = userAnswers[idx];
+                    if (userChoice === item.answer) {
+                        colorClass = 'bg-emerald-500 text-white border-emerald-600';
+                    } else {
+                        colorClass = 'bg-rose-500 text-white border-rose-600';
+                    }
+                } else if (userAnswers[idx] !== undefined) {
+                    colorClass = 'bg-blue-600 text-white border-blue-700';
+                }
+
+                btn.className = `w-8 h-8 rounded-lg text-xs font-bold border transition cursor-pointer flex items-center justify-center ${colorClass}`;
+                btn.addEventListener('click', function () {
+                    const card = document.getElementById('question-card-' + idx);
+                    if (card) {
+                        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                });
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateProgress() {
+            const total = currentQuestions.length;
+            const answered = Object.keys(userAnswers).length;
+            const percent = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+            const progressText = document.getElementById('progressText');
+            const progressBar = document.getElementById('progressBar');
+            if (progressText) progressText.textContent = `${answered} / ${total} câu`;
+            if (progressBar) progressBar.style.width = `${percent}%`;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            if (!container) return;
+            container.innerHTML = '';
+
+            currentQuestions.forEach(function (item, qIdx) {
+                const card = document.createElement('article');
+                card.id = 'question-card-' + qIdx;
+                card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 scroll-mt-28 transition';
+
+                const userChoice = userAnswers[qIdx];
+                let statusBadge = '';
+                if (isSubmitted) {
+                    if (userChoice === item.answer) {
+                        statusBadge = '<span class="ml-auto text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Đúng</span>';
+                    } else if (userChoice === undefined) {
+                        statusBadge = '<span class="ml-auto text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">Chưa trả lời</span>';
+                    } else {
+                        statusBadge = '<span class="ml-auto text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">Sai</span>';
+                    }
+                }
+
+                const tagHtml = item.tag
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${item.tag}</span>`
+                    : '';
+
+                const headerDiv = document.createElement('div');
+                headerDiv.className = 'flex items-center gap-2 mb-3';
+                headerDiv.innerHTML = `
+                    <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Câu ${qIdx + 1}</span>
+                    ${tagHtml}
+                    ${statusBadge}
+                `;
+                card.appendChild(headerDiv);
+
+                const questionText = document.createElement('p');
+                questionText.className = 'text-sm sm:text-base font-semibold text-slate-900 mb-4 leading-relaxed';
+                questionText.textContent = item.q;
+                card.appendChild(questionText);
+
+                const optionsGrid = document.createElement('div');
+                optionsGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2.5';
+
+                item.options.forEach(function (optText, optIdx) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.disabled = isSubmitted;
+
+                    const isSelected = userChoice === optIdx;
+                    const isCorrect = item.answer === optIdx;
+
+                    let cardStyle = 'bg-slate-50 border-slate-200 text-slate-700 hover:bg-indigo-50 hover:border-indigo-300';
+                    let letterStyle = 'bg-white border-slate-300 text-slate-700';
+
+                    if (isSubmitted) {
+                        if (isCorrect) {
+                            cardStyle = 'bg-emerald-50 border-emerald-500 text-emerald-900';
+                            letterStyle = 'bg-emerald-600 border-emerald-600 text-white';
+                        } else if (isSelected && !isCorrect) {
+                            cardStyle = 'bg-rose-50 border-rose-500 text-rose-900';
+                            letterStyle = 'bg-rose-600 border-rose-600 text-white';
+                        } else {
+                            cardStyle = 'bg-slate-50 border-slate-200 text-slate-400';
+                            letterStyle = 'bg-white border-slate-200 text-slate-400';
+                        }
+                    } else if (isSelected) {
+                        cardStyle = 'bg-blue-50 border-blue-500 text-blue-900 ring-1 ring-blue-500';
+                        letterStyle = 'bg-blue-600 border-blue-600 text-white';
+                    }
+
+                    btn.className = `w-full text-left flex items-start gap-3 p-3 rounded-xl border transition ${isSubmitted ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'} ${cardStyle}`;
+                    btn.innerHTML = `
+                        <span class="shrink-0 w-7 h-7 rounded-lg border text-xs font-extrabold flex items-center justify-center ${letterStyle}">
+                            ${LETTERS[optIdx]}
+                        </span>
+                        <span class="text-sm font-medium leading-snug pt-0.5">${optText}</span>
+                    `;
+
+                    if (!isSubmitted) {
+                        btn.addEventListener('click', function () {
+                            selectOption(qIdx, optIdx);
+                        });
+                    }
+
+                    optionsGrid.appendChild(btn);
+                });
+
+                card.appendChild(optionsGrid);
+                container.appendChild(card);
+            });
+        }
+
+        // ============================================================
+        // 5. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG
+        // ============================================================
+        function selectOption(qIdx, optIdx) {
+            if (isSubmitted) return;
+            userAnswers[qIdx] = optIdx;
+            saveInProgress();
+            renderQuestions();
+            renderNavGrid();
+            updateProgress();
+        }
+
+        function startNewQuiz() {
+            const subject = SUBJECTS[activeSubjectKey];
+            const quizCount = getEffectiveQuizSize();
+            currentQuestions = shuffleArray(subject.questions)
+                .slice(0, quizCount)
+                .map(prepareQuestion);
+            userAnswers = {};
+            isSubmitted = false;
+            saveInProgress();
+
+            const badge = document.getElementById('currentSubjectBadge');
+            badge.textContent = subject.name;
+            badge.className = `text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${subject.badgeClass}`;
+            document.getElementById('currentBankInfo').textContent = `Ngân hàng ${subject.questions.length} câu`;
+
+            document.getElementById('resultSection').classList.add('hidden');
+            document.getElementById('submitBar').classList.remove('hidden');
+
+            renderTabs();
+            renderNavGrid();
+            renderQuestions();
+            updateProgress();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function handleSwitchSubject(newKey) {
+            if (newKey === activeSubjectKey) return;
+            if (!isSubmitted && Object.keys(userAnswers).length > 0) {
+                showModal(
+                    'Chuyển môn học?',
+                    `Bạn đang làm dở môn ${SUBJECTS[activeSubjectKey].name}. Bạn có muốn chuyển sang môn ${SUBJECTS[newKey].name} và tạo đề mới không?`,
+                    function () {
+                        activeSubjectKey = newKey;
+                        startNewQuiz();
+                    },
+                    'Chuyển môn'
+                );
+                return;
+            }
+            activeSubjectKey = newKey;
+            startNewQuiz();
+        }
+
+        function handleQuizSizeChange() {
+            const selectEl = document.getElementById('questionCountSelect');
+            if (!selectEl) return;
+            const newSize = selectEl.value === 'all' ? 'all' : parseInt(selectEl.value, 10);
+
+            if (!isSubmitted && Object.keys(userAnswers).length > 0) {
+                showModal(
+                    'Đổi số lượng câu hỏi?',
+                    'Bài làm hiện tại chưa được nộp. Nếu đổi số lượng câu, hệ thống sẽ tạo đề mới và đặt lại đáp án đã chọn.',
+                    function () {
+                        selectedQuizSize = newSize;
+                        startNewQuiz();
+                    },
+                    'Tạo đề mới',
+                    function () {
+                        selectEl.value = String(selectedQuizSize);
+                    }
+                );
+                return;
+            }
+
+            selectedQuizSize = newSize;
+            startNewQuiz();
+        }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            const total = currentQuestions.length;
+            const answered = Object.keys(userAnswers).length;
+
+            if (answered < total) {
+                showModal(
+                    'Chưa làm hết câu hỏi!',
+                    `Bạn mới trả lời ${answered}/${total} câu. Bạn có chắc chắn muốn nộp bài ngay bây giờ không?`,
+                    function () {
+                        finalizeSubmit();
+                    },
+                    'Nộp bài luôn'
+                );
+                return;
+            }
+            finalizeSubmit();
+        }
+
+        function finalizeSubmit() {
+            isSubmitted = true;
+            const total = currentQuestions.length;
+            let correctCount = 0;
+
+            currentQuestions.forEach(function (item, idx) {
+                if (userAnswers[idx] === item.answer) {
+                    correctCount++;
+                }
+            });
+
+            const score = total > 0 ? ((correctCount / total) * 10).toFixed(2) : '0.00';
+            let comment = '';
+            const numericScore = parseFloat(score);
+            if (numericScore >= 9) {
+                comment = 'Xuất sắc! Bạn nắm bài rất chắc, hãy tiếp tục phát huy nhé!';
+            } else if (numericScore >= 8) {
+                comment = 'Giỏi lắm! Chỉ cần ôn thêm một chút là đạt điểm tuyệt đối.';
+            } else if (numericScore >= 6.5) {
+                comment = 'Khá tốt! Hãy xem lại các câu sai để ghi nhớ kỹ hơn.';
+            } else if (numericScore >= 5) {
+                comment = 'Đạt yêu cầu! Bạn nên luyện thêm vài đề nữa để tự tin hơn nhé.';
+            } else {
+                comment = 'Cần cố gắng thêm! Xem kỹ đáp án đúng và làm lại đề mới nhé.';
+            }
+
+            document.getElementById('resultSubjectName').textContent = SUBJECTS[activeSubjectKey].name;
+            document.getElementById('resultScore').textContent = score;
+            document.getElementById('resultCorrectCount').textContent = `${correctCount}/${total}`;
+            document.getElementById('resultComment').textContent = comment;
+
+            const displayName = studentName || 'Học sinh chưa khai tên';
+            const studentLine = document.getElementById('resultStudentLine');
+            if (studentLine) {
+                studentLine.textContent = `Học sinh: ${displayName} • Đã tự động lưu vào Lịch sử`;
+            }
+
+            // Lưu kết quả vào lịch sử trên trình duyệt
+            quizHistory.unshift({
+                studentName: displayName,
+                subjectKey: activeSubjectKey,
+                subjectName: SUBJECTS[activeSubjectKey].name,
+                score: score,
+                correct: correctCount,
+                total: total,
+                date: new Date().toISOString(),
+                questions: currentQuestions,
+                userAnswers: Object.assign({}, userAnswers)
+            });
+            saveHistory();
+            clearInProgress();
+
+            document.getElementById('resultSection').classList.remove('hidden');
+            document.getElementById('submitBar').classList.add('hidden');
+
+            renderNavGrid();
+            renderQuestions();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 6. KHỞI TẠO ỨNG DỤNG
+        // ============================================================
+        function initApp() {
+            loadSavedData();
+
+            const nameInput = document.getElementById('studentNameInput');
+            if (nameInput) {
+                nameInput.value = studentName;
+                nameInput.addEventListener('input', function () {
+                    saveStudentName(nameInput.value);
+                });
+            }
+
+            const btnHistoryTop = document.getElementById('btnHistoryTop');
+            const historySection = document.getElementById('historySection');
+            if (btnHistoryTop && historySection) {
+                btnHistoryTop.addEventListener('click', function () {
+                    renderHistoryList();
+                    historySection.classList.toggle('hidden');
+                    if (!historySection.classList.contains('hidden')) {
+                        historySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                });
+            }
+
+            const btnCloseHistory = document.getElementById('btnCloseHistory');
+            if (btnCloseHistory && historySection) {
+                btnCloseHistory.addEventListener('click', function () {
+                    historySection.classList.add('hidden');
+                });
+            }
+
+            const btnClearHistory = document.getElementById('btnClearHistory');
+            if (btnClearHistory) {
+                btnClearHistory.addEventListener('click', function () {
+                    if (quizHistory.length === 0) return;
+                    showModal(
+                        'Xóa toàn bộ lịch sử?',
+                        'Tất cả điểm số và quá trình làm bài đã lưu trên trình duyệt sẽ bị xóa vĩnh viễn.',
+                        function () {
+                            quizHistory = [];
+                            saveHistory();
+                        },
+                        'Xóa tất cả'
+                    );
+                });
+            }
+
+            renderHistoryStats();
+            renderHistoryList();
+
+            const selectEl = document.getElementById('questionCountSelect');
+            if (selectEl) {
+                selectEl.addEventListener('change', handleQuizSizeChange);
+            }
+
+            const btnNewTop = document.getElementById('btnNewQuizTop');
+            if (btnNewTop) {
+                btnNewTop.addEventListener('click', function () {
+                    if (!isSubmitted && Object.keys(userAnswers).length > 0) {
+                        showModal(
+                            'Tạo đề mới?',
+                            'Bài làm hiện tại chưa được nộp. Bạn có muốn trộn một bộ đề ngẫu nhiên mới không?',
+                            startNewQuiz,
+                            'Tạo đề mới'
+                        );
+                    } else {
+                        startNewQuiz();
+                    }
+                });
+            }
+
+            const btnNewResult = document.getElementById('btnNewQuizResult');
+            if (btnNewResult) {
+                btnNewResult.addEventListener('click', startNewQuiz);
+            }
+
+            const btnSubmit = document.getElementById('btnSubmit');
+            if (btnSubmit) {
+                btnSubmit.addEventListener('click', submitQuiz);
+            }
+
+            const modalConfirmBtn = document.getElementById('modalConfirmBtn');
+            if (modalConfirmBtn) {
+                modalConfirmBtn.addEventListener('click', function () {
+                    const action = modalConfirmAction;
+                    closeModal(false);
+                    if (typeof action === 'function') {
+                        action();
+                    }
+                });
+            }
+
+            const modalCancelBtn = document.getElementById('modalCancelBtn');
+            if (modalCancelBtn) {
+                modalCancelBtn.addEventListener('click', function () {
+                    closeModal(true);
+                });
+            }
+
+            // Khôi phục bài đang làm dở nếu có, ngược lại tự động tải đề mới 15 câu
+            let restored = false;
+            try {
+                const rawInProgress = localStorage.getItem(STORAGE_KEYS.inProgress);
+                if (rawInProgress) {
+                    const saved = JSON.parse(rawInProgress);
+                    if (saved && !saved.isSubmitted && Array.isArray(saved.currentQuestions) && saved.currentQuestions.length > 0 && saved.activeSubjectKey === 'math') {
+                        activeSubjectKey = 'math';
+                        selectedQuizSize = saved.selectedQuizSize || 15;
+                        currentQuestions = saved.currentQuestions;
+                        userAnswers = saved.userAnswers || {};
+                        isSubmitted = false;
+
+                        if (selectEl) selectEl.value = String(selectedQuizSize);
+
+                        const subject = SUBJECTS[activeSubjectKey];
+                        const badge = document.getElementById('currentSubjectBadge');
+                        badge.textContent = subject.name;
+                        badge.className = `text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${subject.badgeClass}`;
+                        document.getElementById('currentBankInfo').textContent = `Ngân hàng ${subject.questions.length} câu`;
+
+                        document.getElementById('resultSection').classList.add('hidden');
+                        document.getElementById('submitBar').classList.remove('hidden');
+
+                        renderTabs();
+                        renderNavGrid();
+                        renderQuestions();
+                        updateProgress();
+                        restored = true;
+                    }
+                }
+            } catch (e) {
+                restored = false;
+            }
+
+            if (!restored) {
+                startNewQuiz();
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+    </script>
+</body>
+</html>
