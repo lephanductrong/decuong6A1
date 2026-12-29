@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đáp án Ôn luyện Cuối Học kì 1 - Lớp 6A1</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f1f5f9;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @media print {
+            header, .no-print, footer {
+                display: none !important;
+            }
+            body {
+                background-color: #ffffff;
+            }
+            .question-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border-color: #cbd5e1 !important;
+            }
+            .subject-block-header {
+                break-after: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-teal-600 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-4 py-4">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                <div>
+                    <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight leading-tight">
+                        Đáp án Ôn luyện Cuối Học kì 1 - Lớp 6A1
+                    </h1>
+                    <p class="text-blue-100 text-xs sm:text-sm font-medium mt-0.5">
+                        THCS Kim Giang • Năm học 2026 - 2027 • Tổng hợp toàn bộ các môn
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-2 self-start sm:self-center flex-wrap">
+                    <button id="btnPrint" type="button" class="bg-white/15 hover:bg-white/25 border border-white/30 text-white active:scale-95 transition font-bold text-xs sm:text-sm px-3 py-2 rounded-xl shadow-sm flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        <span>In / Lưu PDF</span>
+                    </button>
+                    <a href="index.html" class="bg-white text-indigo-700 hover:bg-blue-50 active:scale-95 transition font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl shadow-md flex items-center gap-1.5 whitespace-nowrap">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                        </svg>
+                        <span>Làm bài trắc nghiệm</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Thanh tab chọn môn -->
+            <nav id="subjectTabs" class="flex items-center gap-2 mt-4 overflow-x-auto no-scrollbar pb-1" aria-label="Chọn môn học">
+                <!-- Tabs được tạo động bằng JavaScript -->
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1 space-y-5">
+
+        <!-- Thanh công cụ tìm kiếm, lọc chủ đề, che/hiện đáp án -->
+        <section class="no-print bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-3">
+            <div class="flex flex-col md:flex-row md:items-center gap-3">
+                <div class="relative flex-1">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    <input id="searchInput" type="search" placeholder="Tìm nhanh câu hỏi, từ khóa hoặc đáp án..." class="w-full text-sm font-medium text-slate-800 bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition" />
+                </div>
+
+                <div class="flex items-center gap-2 flex-wrap">
+                    <select id="tagFilterSelect" class="text-xs sm:text-sm font-bold text-slate-700 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer">
+                        <option value="all">Tất cả chủ đề</option>
+                    </select>
+
+                    <button id="btnToggleAnswers" type="button" class="text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100">
+                        <svg id="toggleIcon" xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <span id="toggleAnswersText">Đang hiện đáp án</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs sm:text-sm text-slate-600 pt-1 border-t border-slate-100">
+                <div id="resultSummary">Đang hiển thị <span class="font-extrabold text-indigo-700">0</span> câu hỏi</div>
+                <div id="hintText" class="text-xs text-slate-500">Mẹo: Bấm nút <strong>"Đang hiện đáp án"</strong> để chuyển sang chế độ che đáp án và tự nhẩm ôn bài.</div>
+            </div>
+        </section>
+
+        <!-- Danh sách câu hỏi & đáp án theo từng môn -->
+        <div id="contentContainer" class="space-y-8">
+            <!-- Render bằng JS -->
+        </div>
+
+        <!-- Nút về đầu trang -->
+        <div class="no-print flex justify-center pt-2">
+            <button id="btnScrollTop" type="button" class="text-xs sm:text-sm font-bold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+                ↑ Lên đầu trang
+            </button>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-500 py-5 border-t border-slate-200 bg-white mt-8">
+        Đáp án ôn luyện Cuối Học kì 1 • Lớp 6A1 • THCS Kim Giang (2026 - 2027)
+    </footer>
+
+    <script src="data.js"></script>
+    <script>
+        const LETTERS = ['A', 'B', 'C', 'D'];
+        let activeSubject = 'all';
+        let activeTag = 'all';
+        let searchQuery = '';
+        let hideAnswersMode = false;
+        const revealedKeys = new Set();
+
+        function formatNumericAnswer(item) {
+            const isDec = Boolean(item.allowDecimal);
+            const str = isDec ? String(item.numericAnswer).replace('.', ',') : String(item.numericAnswer);
+            return `${item.prefix || ''}${str}${item.unit || ''}`;
+        }
+
+        function getTotalQuestionCount() {
+            return SUBJECT_ORDER.reduce(function (sum, key) {
+                return sum + (SUBJECTS[key] ? SUBJECTS[key].questions.length : 0);
+            }, 0);
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd');
+        }
+
+        function renderTabs() {
+            const container = document.getElementById('subjectTabs');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            const isAllActive = activeSubject === 'all';
+            allBtn.className = isAllActive
+                ? 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white text-indigo-700 shadow-md transition'
+                : 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white/15 text-white hover:bg-white/25 border border-white/20 transition';
+            allBtn.innerHTML = `
+                <span>Tất cả môn</span>
+                <span class="${isAllActive ? 'bg-indigo-100 text-indigo-700' : 'bg-white/20 text-white'} text-[11px] font-bold px-2 py-0.5 rounded-full">
+                    ${getTotalQuestionCount()}
+                </span>
+            `;
+            allBtn.addEventListener('click', function () {
+                activeSubject = 'all';
+                activeTag = 'all';
+                renderTabs();
+                populateTagFilter();
+                renderContent();
+            });
+            container.appendChild(allBtn);
+
+            SUBJECT_ORDER.forEach(function (key) {
+                const subject = SUBJECTS[key];
+                if (!subject) return;
+                const isActive = key === activeSubject;
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = isActive
+                    ? 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white text-indigo-700 shadow-md transition'
+                    : 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white/15 text-white hover:bg-white/25 border border-white/20 transition';
+                btn.innerHTML = `
+                    <span>${escapeHtml(subject.name)}</span>
+                    <span class="${isActive ? 'bg-indigo-100 text-indigo-700' : 'bg-white/20 text-white'} text-[11px] font-bold px-2 py-0.5 rounded-full">
+                        ${subject.questions.length}
+                    </span>
+                `;
+                btn.addEventListener('click', function () {
+                    activeSubject = key;
+                    activeTag = 'all';
+                    renderTabs();
+                    populateTagFilter();
+                    renderContent();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function populateTagFilter() {
+            const selectEl = document.getElementById('tagFilterSelect');
+            if (!selectEl) return;
+
+            const tagsSet = new Set();
+            const keys = activeSubject === 'all' ? SUBJECT_ORDER : [activeSubject];
+            keys.forEach(function (key) {
+                const subject = SUBJECTS[key];
+                if (!subject) return;
+                subject.questions.forEach(function (item) {
+                    if (item.tag) tagsSet.add(item.tag);
+                });
+            });
+
+            const sortedTags = Array.from(tagsSet).sort(function (a, b) {
+                return a.localeCompare(b, 'vi');
+            });
+
+            selectEl.innerHTML = '<option value="all">Tất cả chủ đề</option>';
+            sortedTags.forEach(function (tag) {
+                const opt = document.createElement('option');
+                opt.value = tag;
+                opt.textContent = tag;
+                selectEl.appendChild(opt);
+            });
+            selectEl.value = tagsSet.has(activeTag) ? activeTag : 'all';
+            activeTag = selectEl.value;
+        }
+
+        function itemMatchesFilter(item, queryNorm) {
+            if (activeTag !== 'all' && item.tag !== activeTag) return false;
+            if (!queryNorm) return true;
+
+            const parts = [item.q, item.tag || ''];
+            if (Array.isArray(item.options)) {
+                parts.push.apply(parts, item.options);
+            }
+            if (typeof item.numericAnswer === 'number') {
+                parts.push(formatNumericAnswer(item));
+            }
+            return normalizeText(parts.join(' ')).includes(queryNorm);
+        }
+
+        function renderContent() {
+            const container = document.getElementById('contentContainer');
+            const summaryEl = document.getElementById('resultSummary');
+            if (!container) return;
+
+            container.innerHTML = '';
+            const queryNorm = normalizeText(searchQuery.trim());
+            const keys = activeSubject === 'all' ? SUBJECT_ORDER : [activeSubject];
+
+            let shownCount = 0;
+            let totalAvailable = 0;
+
+            keys.forEach(function (subjectKey) {
+                const subject = SUBJECTS[subjectKey];
+                if (!subject) return;
+                totalAvailable += subject.questions.length;
+
+                const matchedItems = [];
+                subject.questions.forEach(function (item, origIdx) {
+                    if (itemMatchesFilter(item, queryNorm)) {
+                        matchedItems.push({ item: item, origIdx: origIdx });
+                    }
+                });
+
+                if (matchedItems.length === 0) return;
+                shownCount += matchedItems.length;
+
+                const section = document.createElement('section');
+                section.className = 'space-y-3';
+
+                const header = document.createElement('div');
+                header.className = 'subject-block-header flex items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200 px-5 py-3.5 shadow-sm';
+                header.innerHTML = `
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg ${subject.badgeClass}">
+                            ${escapeHtml(subject.name)}
+                        </span>
+                        <span class="text-xs sm:text-sm font-semibold text-slate-500">
+                            ${matchedItems.length} / ${subject.questions.length} câu
+                        </span>
+                    </div>
+                `;
+                section.appendChild(header);
+
+                const list = document.createElement('div');
+                list.className = 'space-y-3';
+
+                matchedItems.forEach(function (entry) {
+                    const item = entry.item;
+                    const origIdx = entry.origIdx;
+                    const cardKey = `${subjectKey}_${origIdx}`;
+                    const isAnswerVisible = !hideAnswersMode || revealedKeys.has(cardKey);
+
+                    const card = document.createElement('article');
+                    card.className = 'question-card bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5';
+
+                    const topRow = document.createElement('div');
+                    topRow.className = 'flex items-center gap-2 mb-2.5 flex-wrap';
+                    topRow.innerHTML = `
+                        <span class="bg-indigo-600 text-white text-xs font-extrabold px-2.5 py-1 rounded-lg">Câu ${origIdx + 1}</span>
+                        ${item.tag ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(item.tag)}</span>` : ''}
+                    `;
+
+                    if (hideAnswersMode) {
+                        const revealBtn = document.createElement('button');
+                        revealBtn.type = 'button';
+                        revealBtn.className = isAnswerVisible
+                            ? 'no-print ml-auto text-xs font-bold px-3 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 transition cursor-pointer'
+                            : 'no-print ml-auto text-xs font-bold px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition cursor-pointer';
+                        revealBtn.textContent = isAnswerVisible ? 'Ẩn đáp án' : 'Xem đáp án';
+                        revealBtn.addEventListener('click', function () {
+                            if (revealedKeys.has(cardKey)) {
+                                revealedKeys.delete(cardKey);
+                            } else {
+                                revealedKeys.add(cardKey);
+                            }
+                            renderContent();
+                        });
+                        topRow.appendChild(revealBtn);
+                    }
+                    card.appendChild(topRow);
+
+                    const qText = document.createElement('p');
+                    qText.className = 'text-sm sm:text-base font-semibold text-slate-900 mb-3.5 leading-relaxed';
+                    qText.textContent = item.q;
+                    card.appendChild(qText);
+
+                    if (typeof item.numericAnswer === 'number') {
+                        const ansBox = document.createElement('div');
+                        if (isAnswerVisible) {
+                            ansBox.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-400 text-emerald-900 text-sm font-bold';
+                            ansBox.innerHTML = `<span>✓ Đáp án:</span><span class="text-base font-extrabold">${escapeHtml(formatNumericAnswer(item))}</span>`;
+                        } else {
+                            ansBox.className = 'inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 text-sm font-semibold';
+                            ansBox.textContent = 'Đáp án đang được che (bấm "Xem đáp án")';
+                        }
+                        card.appendChild(ansBox);
+                    } else if (Array.isArray(item.options)) {
+                        const grid = document.createElement('div');
+                        grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-2';
+                        item.options.forEach(function (optText, optIdx) {
+                            const isCorrect = optIdx === item.answer;
+                            const showCorrect = isAnswerVisible && isCorrect;
+
+                            const row = document.createElement('div');
+                            row.className = showCorrect
+                                ? 'flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl border bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold'
+                                : 'flex items-start gap-2.5 p-2.5 sm:p-3 rounded-xl border bg-slate-50 border-slate-200 text-slate-600';
+
+                            row.innerHTML = `
+                                <span class="shrink-0 w-6 h-6 rounded-lg border text-xs font-extrabold flex items-center justify-center ${showCorrect ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-300 text-slate-600'}">
+                                    ${LETTERS[optIdx] || optIdx + 1}
+                                </span>
+                                <span class="text-sm leading-snug pt-0.5 flex-1">${escapeHtml(optText)}</span>
+                                ${showCorrect ? '<span class="shrink-0 text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full self-center">✓ Đúng</span>' : ''}
+                            `;
+                            grid.appendChild(row);
+                        });
+                        card.appendChild(grid);
+                    }
+
+                    list.appendChild(card);
+                });
+
+                section.appendChild(list);
+                container.appendChild(section);
+            });
+
+            if (shownCount === 0) {
+                container.innerHTML = `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 text-sm">
+                        Không tìm thấy câu hỏi nào khớp với bộ lọc hiện tại. Hãy thử đổi từ khóa hoặc chọn "Tất cả chủ đề".
+                    </div>
+                `;
+            }
+
+            if (summaryEl) {
+                summaryEl.innerHTML = `Đang hiển thị <span class="font-extrabold text-indigo-700">${shownCount}</span> / ${totalAvailable} câu hỏi`;
+            }
+        }
+
+        function updateToggleAnswersUI() {
+            const btn = document.getElementById('btnToggleAnswers');
+            const label = document.getElementById('toggleAnswersText');
+            const hint = document.getElementById('hintText');
+            if (!btn || !label) return;
+
+            if (hideAnswersMode) {
+                btn.className = 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100';
+                label.textContent = 'Đang che đáp án';
+                if (hint) hint.innerHTML = 'Chế độ tự ôn: Bấm <strong>"Xem đáp án"</strong> ở từng câu hoặc bấm nút bên cạnh để hiện tất cả.';
+            } else {
+                btn.className = 'text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl border transition cursor-pointer flex items-center gap-1.5 whitespace-nowrap bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100';
+                label.textContent = 'Đang hiện đáp án';
+                if (hint) hint.innerHTML = 'Mẹo: Bấm nút <strong>"Đang hiện đáp án"</strong> để chuyển sang chế độ che đáp án và tự nhẩm ôn bài.';
+            }
+        }
+
+        function initPracticePage() {
+            renderTabs();
+            populateTagFilter();
+            updateToggleAnswersUI();
+            renderContent();
+
+            const searchInput = document.getElementById('searchInput');
+            if (searchInput) {
+                searchInput.addEventListener('input', function () {
+                    searchQuery = searchInput.value;
+                    renderContent();
+                });
+            }
+
+            const tagSelect = document.getElementById('tagFilterSelect');
+            if (tagSelect) {
+                tagSelect.addEventListener('change', function () {
+                    activeTag = tagSelect.value;
+                    renderContent();
+                });
+            }
+
+            const btnToggle = document.getElementById('btnToggleAnswers');
+            if (btnToggle) {
+                btnToggle.addEventListener('click', function () {
+                    hideAnswersMode = !hideAnswersMode;
+                    if (!hideAnswersMode) revealedKeys.clear();
+                    updateToggleAnswersUI();
+                    renderContent();
+                });
+            }
+
+            const btnPrint = document.getElementById('btnPrint');
+            if (btnPrint) {
+                btnPrint.addEventListener('click', function () {
+                    const prevHide = hideAnswersMode;
+                    hideAnswersMode = false;
+                    renderContent();
+                    window.print();
+                    hideAnswersMode = prevHide;
+                    updateToggleAnswersUI();
+                    renderContent();
+                });
+            }
+
+            const btnScrollTop = document.getElementById('btnScrollTop');
+            if (btnScrollTop) {
+                btnScrollTop.addEventListener('click', function () {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initPracticePage);
+        } else {
+            initPracticePage();
+        }
+    </script>
+</body>
+</html>
