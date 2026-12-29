@@ -133,7 +133,7 @@
     <script src="data.js"></script>
     <script>
         const LETTERS = ['A', 'B', 'C', 'D'];
-        let activeSubject = 'all';
+        let activeSubject = SUBJECT_ORDER[0] || 'math';
         let activeTag = 'all';
         let searchQuery = '';
         let hideAnswersMode = false;
@@ -143,12 +143,6 @@
             const isDec = Boolean(item.allowDecimal);
             const str = isDec ? String(item.numericAnswer).replace('.', ',') : String(item.numericAnswer);
             return `${item.prefix || ''}${str}${item.unit || ''}`;
-        }
-
-        function getTotalQuestionCount() {
-            return SUBJECT_ORDER.reduce(function (sum, key) {
-                return sum + (SUBJECTS[key] ? SUBJECTS[key].questions.length : 0);
-            }, 0);
         }
 
         function escapeHtml(str) {
@@ -172,27 +166,6 @@
             const container = document.getElementById('subjectTabs');
             if (!container) return;
             container.innerHTML = '';
-
-            const allBtn = document.createElement('button');
-            allBtn.type = 'button';
-            const isAllActive = activeSubject === 'all';
-            allBtn.className = isAllActive
-                ? 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white text-indigo-700 shadow-md transition'
-                : 'whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer bg-white/15 text-white hover:bg-white/25 border border-white/20 transition';
-            allBtn.innerHTML = `
-                <span>Tất cả môn</span>
-                <span class="${isAllActive ? 'bg-indigo-100 text-indigo-700' : 'bg-white/20 text-white'} text-[11px] font-bold px-2 py-0.5 rounded-full">
-                    ${getTotalQuestionCount()}
-                </span>
-            `;
-            allBtn.addEventListener('click', function () {
-                activeSubject = 'all';
-                activeTag = 'all';
-                renderTabs();
-                populateTagFilter();
-                renderContent();
-            });
-            container.appendChild(allBtn);
 
             SUBJECT_ORDER.forEach(function (key) {
                 const subject = SUBJECTS[key];
